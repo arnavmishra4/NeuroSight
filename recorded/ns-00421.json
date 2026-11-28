@@ -1,0 +1,378 @@
+{
+ "case": "ns-00421",
+ "recorded_at": "2026-11-28T10:22:15+00:00",
+ "events": [
+  {
+   "type": "start",
+   "case": "NS-00421",
+   "model": "gemini-3.5-flash",
+   "max_tool_rounds": 3
+  },
+  {
+   "type": "thought",
+   "round": 1,
+   "text": "INITIAL HYPOTHESIS: The patient is exhibiting true tumor progression driven by MGMT-unmethylated temozolomide resistance in IDH-wildtype glioblastoma during maintenance therapy, though discordance between imaging parameters and plasma cfDNA warrants ruling out pseudoprogression through repeat MRI and pathology review."
+  },
+  {
+   "type": "tool_call",
+   "round": 1,
+   "tool": "search_pubmed",
+   "query": "MGMT unmethylated temozolomide resistance glioblastoma"
+  },
+  {
+   "type": "tool_call",
+   "round": 1,
+   "tool": "search_pubmed",
+   "query": "cfDNA pseudoprogression glioblastoma discordance"
+  },
+  {
+   "type": "tool_call",
+   "round": 1,
+   "tool": "search_clinical_trials",
+   "query": "GBM IDH-wildtype recurrent TMZ-resistant"
+  },
+  {
+   "type": "tool_call",
+   "round": 1,
+   "tool": "search_review_library",
+   "query": "MGMT unmethylated temozolomide resistance pseudoprogression"
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "MGMT unmethylated temozolomide resistance glioblastoma",
+   "items": [
+    {
+     "id": "PMID:25394859",
+     "title": "Treatment considerations for MGMT-unmethylated glioblastoma.",
+     "meta": "Curr Neurol Neurosci Rep 2015"
+    },
+    {
+     "id": "PMID:40913573",
+     "title": "Temozolomide-Derived Therapeutic Strategies to Overcome Resistance in Glioblastoma.",
+     "meta": "J Med Chem 2025"
+    },
+    {
+     "id": "PMID:40180114",
+     "title": "ADAM12 promotes temozolomide resistance in glioblastoma by activating the TNF-α - NF-κB pathway.",
+     "meta": "Cancer Lett 2025"
+    },
+    {
+     "id": "PMID:32866816",
+     "title": "Preconditioning with INC280 and LDK378 drugs sensitizes MGMT-unmethylated glioblastoma to temozolomide: Pre-clinical assessment.",
+     "meta": "J Neurol Sci 2020"
+    },
+    {
+     "id": "PMID:31413318",
+     "title": "Bortezomib administered prior to temozolomide depletes MGMT, chemosensitizes glioblastoma with unmethylated MGMT promoter and prolongs animal survival.",
+     "meta": "Br J Cancer 2019"
+    }
+   ]
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "cfDNA pseudoprogression glioblastoma discordance",
+   "items": []
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_clinical_trials",
+   "query": "GBM IDH-wildtype recurrent TMZ-resistant",
+   "items": [
+    {
+     "id": "NCT06047379",
+     "title": "Safety and Efficacy of NEO212 in Patients With Astrocytoma IDH-mutant, Glioblastoma IDH-wildtype or Brain Metastasis",
+     "meta": "RECRUITING"
+    }
+   ]
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_review_library",
+   "query": "MGMT unmethylated temozolomide resistance pseudoprogression",
+   "items": [
+    {
+     "id": "DOI:10.1007/s13311-016-0496-5",
+     "title": "Toward Personalized Targeted Therapeutics: An Overview",
+     "meta": "Neurotherapeutics, doi:10.1007/s13311-016-0496-5"
+    },
+    {
+     "id": "DOI:10.1007/s13311-016-0510-y",
+     "title": "New Directions in Anti-Angiogenic Therapy for Glioblastoma",
+     "meta": "Neurotherapeutics, doi:10.1007/s13311-016-0510-y"
+    },
+    {
+     "id": "DOI:10.1007/s13311-017-0519-x",
+     "title": "Glioma Subclassifications and Their Clinical Significance",
+     "meta": "Neurotherapeutics, doi:10.1007/s13311-017-0519-x"
+    },
+    {
+     "id": "LIB:cco-06-04-37",
+     "title": "cco-06-04-37",
+     "meta": ""
+    }
+   ]
+  },
+  {
+   "type": "tool_call",
+   "round": 2,
+   "tool": "search_pubmed",
+   "query": "cfDNA glioblastoma pseudoprogression"
+  },
+  {
+   "type": "tool_call",
+   "round": 2,
+   "tool": "search_pubmed",
+   "query": "ctDNA glioblastoma progression pseudoprogression"
+  },
+  {
+   "type": "tool_call",
+   "round": 2,
+   "tool": "search_pubmed",
+   "query": "liquid biopsy glioblastoma imaging discordance"
+  },
+  {
+   "type": "tool_call",
+   "round": 2,
+   "tool": "search_europe_pmc",
+   "query": "cfDNA pseudoprogression glioblastoma"
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "cfDNA glioblastoma pseudoprogression",
+   "items": [
+    {
+     "id": "PMID:36937320",
+     "title": "Liquid biopsy and glioblastoma.",
+     "meta": "Explor Target Antitumor Ther 2023"
+    },
+    {
+     "id": "PMID:31666668",
+     "title": "Circulating biomarkers in patients with glioblastoma.",
+     "meta": "Br J Cancer 2020"
+    },
+    {
+     "id": "PMID:32484293",
+     "title": "Liquid Biopsy Strategies to Distinguish Progression from Pseudoprogression and Radiation Necrosis in Glioblastomas.",
+     "meta": "Adv Biosyst 2020"
+    },
+    {
+     "id": "PMID:39749509",
+     "title": "Impact of Higher Cell-Free DNA Yields on Liquid Biopsy Testing in Glioblastoma Patients.",
+     "meta": "Clin Chem 2025"
+    },
+    {
+     "id": "PMID:32251831",
+     "title": "The Role of Circulating MicroRNA in Glioblastoma Liquid Biopsy.",
+     "meta": "World Neurosurg 2020"
+    }
+   ]
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "ctDNA glioblastoma progression pseudoprogression",
+   "items": [
+    {
+     "id": "PMID:29746665",
+     "title": "Blood-based biomarkers for the diagnosis and monitoring of gliomas.",
+     "meta": "Neuro Oncol 2018"
+    },
+    {
+     "id": "PMID:39749509",
+     "title": "Impact of Higher Cell-Free DNA Yields on Liquid Biopsy Testing in Glioblastoma Patients.",
+     "meta": "Clin Chem 2025"
+    },
+    {
+     "id": "PMID:39940686",
+     "title": "Modernizing Neuro-Oncology: The Impact of Imaging, Liquid Biopsies, and AI on Diagnosis and Treatment.",
+     "meta": "Int J Mol Sci 2025"
+    },
+    {
+     "id": "PMID:41179686",
+     "title": "Tumor DNA from tumor in situ fluid was used to track evolution of glioma under first-line treatment.",
+     "meta": "Front Oncol 2025"
+    }
+   ]
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "liquid biopsy glioblastoma imaging discordance",
+   "items": []
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_europe_pmc",
+   "query": "cfDNA pseudoprogression glioblastoma",
+   "items": [
+    {
+     "id": "PMID:43058379",
+     "title": "Molecular diagnostics and liquid biopsy approaches in diffuse midline glioma: an update and literature review.",
+     "meta": "Childs Nerv Syst 2026"
+    },
+    {
+     "id": "PMID:43049983",
+     "title": "Dynamic monitoring of cell-free DNA levels in glioblastoma patients: a longitudinal study on treatment response.",
+     "meta": "Mol Biomed 2026"
+    },
+    {
+     "id": "PMID:42446136",
+     "title": "Focused ultrasound-mediated blood-brain barrier opening reshapes plasma extracellular vesicle size distribution without elevating concentration in glioblastoma patients.",
+     "meta": "Neuro Oncol 2026"
+    },
+    {
+     "id": "PMID:42573798",
+     "title": "Cerebrospinal fluid cell-free DNA sequencing in pediatric CNS tumors: towards liquid molecular neuropathology.",
+     "meta": "Acta Neuropathol 2026"
+    },
+    {
+     "id": "PMID:42829361",
+     "title": "Early experience with cerebrospinal fluid cell-free DNA molecular profiling in a neuro-oncology practice.",
+     "meta": "J Neurooncol 2026"
+    }
+   ]
+  },
+  {
+   "type": "tool_call",
+   "round": 3,
+   "tool": "search_pubmed",
+   "query": "pseudoprogression timing glioblastoma temozolomide"
+  },
+  {
+   "type": "tool_call",
+   "round": 3,
+   "tool": "search_pubmed",
+   "query": "MGMT unmethylated pseudoprogression incidence"
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "pseudoprogression timing glioblastoma temozolomide",
+   "items": [
+    {
+     "id": "PMID:21655151",
+     "title": "Canadian recommendations for the treatment of recurrent or progressive glioblastoma multiforme.",
+     "meta": "Curr Oncol 2011"
+    }
+   ]
+  },
+  {
+   "type": "tool_result",
+   "tool": "search_pubmed",
+   "query": "MGMT unmethylated pseudoprogression incidence",
+   "items": [
+    {
+     "id": "PMID:18445844",
+     "title": "MGMT promoter methylation status can predict the incidence and outcome of pseudoprogression after concomitant radiochemotherapy in newly diagnosed glioblastoma patients.",
+     "meta": "J Clin Oncol 2008"
+    },
+    {
+     "id": "PMID:21252041",
+     "title": "Diagnostic dilemma of pseudoprogression in the treatment of newly diagnosed glioblastomas: the role of assessing relative cerebral blood flow volume and oxygen-6-methylguanine-DNA methyltransferase p…",
+     "meta": "AJNR Am J Neuroradiol 2011"
+    },
+    {
+     "id": "PMID:25107913",
+     "title": "Phase II study of bevacizumab, temozolomide, and hypofractionated stereotactic radiotherapy for newly diagnosed glioblastoma.",
+     "meta": "Clin Cancer Res 2014"
+    }
+   ]
+  },
+  {
+   "type": "final",
+   "text": "INITIAL HYPOTHESIS: The patient is exhibiting true tumor progression due to intrinsic temozolomide resistance in MGMT-unmethylated, IDH-wildtype glioblastoma at 56 days post-radiotherapy during maintenance temozolomide cycle 3, though imaging-cfDNA contradiction warrants distinguishing true progression from treatment-induced pseudoprogression via pathology review and repeat MRI in 4 weeks.\n\nFINAL HYPOTHESIS: At 56 days post-radiotherapy during the 3rd maintenance temozolomide cycle, the imaging-cfDNA contradiction and proliferation-dominant growth parameters (delta_mu_r=+0.38) likely reflect true disease progression driven by inherent temozolomide resistance in MGMT-unmethylated, IDH-wildtype glioblastoma. However, given the post-radiation timeframe, a multidisciplinary pathology review and repeat MRI in 4 weeks are recommended to definitively rule out treatment-induced pseudoprogression.\n\nCONFIDENCE: moderate — The progression classifier confidence is MID (0.67) and the contradiction between MRI findings and cfDNA mandates follow-up imaging and pathology confirmation despite strong biological plausibility for TMZ resistance.\n\nALTERNATIVE RULED OUT: Pure pseudoprogression without active tumor progression was ruled out as the sole mechanism because the PINN model indicates proliferation-dominant growth kinetics (delta_mu_r=+0.38, delta_mu_d=+0.07) alongside high-confidence cfDNA confirmation of IDH-wildtype tumor presence (0.88 confidence), consistent with the high rate of temozolomide treatment failure in MGMT-unmethylated glioblastoma [PMID:25394859] [PMID:40913573] [PMID:18445844].\n\nCLAIMS:\n- Glioblastomas with unmethylated MGMT promoters frequently exhibit inherent resistance to alkylating chemotherapy such as temozolomide, resulting in diminished therapeutic efficacy [PMID:25394859] [PMID:40913573] [DOI:10.1007/s13311-016-0496-5].\n- MGMT promoter methylation status plays a critical predictive role in determining temozolomide response and the likelihood of post-radiotherapy pseudoprogression in glioblastoma [PMID:18445844] [DOI:10.1007/s13311-017-0519-x].\n- Conventional neuroimaging alone often cannot reliably distinguish true glioblastoma progression from radiation-induced pseudoprogression post-chemoradiotherapy, supporting the utility of integrated liquid biopsy cfDNA molecular assays [PMID:31666668] [PMID:32484293] [PMID:42829361].\n- Clinical trials are actively evaluating novel agents (e.g., NEO212) targeting recurrent or progressive IDH-wildtype glioblastoma and astrocytoma [NCT06047379].\n- Evaluation of suspected recurrent glioblastoma following chemoradiotherapy requires a multidisciplinary approach involving neuropathology, neuro-oncology, and longitudinal neuroimaging [PMID:21655151].",
+   "hypothesis": "At 56 days post-radiotherapy during the 3rd maintenance temozolomide cycle, the imaging-cfDNA contradiction and proliferation-dominant growth parameters (delta_mu_r=+0.38) likely reflect true disease progression driven by inherent temozolomide resistance in MGMT-unmethylated, IDH-wildtype glioblastoma. However, given the post-radiation timeframe, a multidisciplinary pathology review and repeat MRI in 4 weeks are recommended to definitively rule out treatment-induced pseudoprogression.",
+   "confidence": "moderate — The progression classifier confidence is MID (0.67) and the contradiction between MRI findings and cfDNA mandates follow-up imaging and pathology confirmation despite strong biological plausibility for TMZ resistance.",
+   "alternative": "Pure pseudoprogression without active tumor progression was ruled out as the sole mechanism because the PINN model indicates proliferation-dominant growth kinetics (delta_mu_r=+0.38, delta_mu_d=+0.07) alongside high-confidence cfDNA confirmation of IDH-wildtype tumor presence (0.88 confidence), consistent with the high rate of temozolomide treatment failure in MGMT-unmethylated glioblastoma [PMID:25394859] [PMID:40913573] [PMID:18445844].",
+   "structured": true,
+   "claims": [
+    {
+     "text": "Glioblastomas with unmethylated MGMT promoters frequently exhibit inherent resistance to alkylating chemotherapy such as temozolomide, resulting in diminished therapeutic efficacy   .",
+     "citations": [
+      {
+       "id": "PMID:25394859",
+       "retrieved": true
+      },
+      {
+       "id": "PMID:40913573",
+       "retrieved": true
+      },
+      {
+       "id": "DOI:10.1007/s13311-016-0496-5",
+       "retrieved": true
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "text": "MGMT promoter methylation status plays a critical predictive role in determining temozolomide response and the likelihood of post-radiotherapy pseudoprogression in glioblastoma  .",
+     "citations": [
+      {
+       "id": "PMID:18445844",
+       "retrieved": true
+      },
+      {
+       "id": "DOI:10.1007/s13311-017-0519-x",
+       "retrieved": true
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "text": "Conventional neuroimaging alone often cannot reliably distinguish true glioblastoma progression from radiation-induced pseudoprogression post-chemoradiotherapy, supporting the utility of integrated liquid biopsy cfDNA molecular assays   .",
+     "citations": [
+      {
+       "id": "PMID:31666668",
+       "retrieved": true
+      },
+      {
+       "id": "PMID:32484293",
+       "retrieved": true
+      },
+      {
+       "id": "PMID:42829361",
+       "retrieved": true
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "text": "Clinical trials are actively evaluating novel agents (e.g., NEO212) targeting recurrent or progressive IDH-wildtype glioblastoma and astrocytoma .",
+     "citations": [
+      {
+       "id": "NCT06047379",
+       "retrieved": true
+      }
+     ],
+     "grounded": true
+    },
+    {
+     "text": "Evaluation of suspected recurrent glioblastoma following chemoradiotherapy requires a multidisciplinary approach involving neuropathology, neuro-oncology, and longitudinal neuroimaging .",
+     "citations": [
+      {
+       "id": "PMID:21655151",
+       "retrieved": true
+      }
+     ],
+     "grounded": true
+    }
+   ],
+   "cited": 10,
+   "cited_and_retrieved": 10,
+   "not_retrieved": [],
+   "retrieved_total": 27
+  },
+  {
+   "type": "stats",
+   "tool_rounds": 3,
+   "llm_calls": 4,
+   "latency_ms": 84840,
+   "models": [
+    "gemini-3.6-flash"
+   ]
+  }
+ ]
+}

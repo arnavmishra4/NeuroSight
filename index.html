@@ -241,6 +241,11 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding-bloc
   .pre{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+.preview-note.live{color:var(--live)}.preview-note.live i{background:var(--live)}
+a.cite{text-decoration:none;transition:border-color .3s,color .3s}a.cite:hover{border-color:var(--gold);color:var(--gold-h)}
+.cite.miss{border-color:rgba(248,113,113,.5);color:var(--bad)}.cite.wait{opacity:.6;border-style:dashed}
+.claim .cites{margin-top:6px}.ev .meta{font-size:12.5px;color:var(--fg-2);margin:8px 0 0}.ev .meta b{color:var(--gold-l);font-weight:600;margin-right:8px}
+.ev .check{font:11.5px/1.5 var(--f-mono);color:var(--fg-3);margin:12px 0 0}.runstats{font:11.5px/1.4 var(--f-mono);color:var(--fg-3);margin:0}
 </style>
 </head>
 <body>
@@ -395,7 +400,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding-bloc
         <div class="sat" id="s-pm"><span class="label">Tool</span><b>PubMed</b><small>Abstracts with PMIDs</small></div>
         <div class="sat" id="s-ct"><span class="label">Tool</span><b>ClinicalTrials.gov</b><small>Trials with NCT IDs</small></div>
         <div class="sat" id="s-ep"><span class="label">Tool</span><b>Europe PMC</b><small>Papers and preprints</small></div>
-        <div class="sat" id="s-rag"><span class="label">Tool</span><b>Guideline index</b><small>Neuro-oncology reviews</small></div>
+        <div class="sat" id="s-rag"><span class="label">Tool</span><b>Review library</b><small>13 neuro-oncology reviews</small></div>
         <canvas id="orb" aria-label="NeuroBio agent orb"></canvas>
       </div>
       <div class="panel">
@@ -403,7 +408,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding-bloc
           <span class="tag t-live"><i></i>Agent</span>
           <button class="btn btn-solid mag" id="run">Run NeuroBio on this case</button>
         </div>
-        <p class="preview-note"><i></i>Format preview. This trace is a scripted example of what a run looks like, with placeholder citations. The live connection to NeuroBio replaces it next.</p>
+        <p class="preview-note warn" id="agentnote"><i></i><span>Loading the latest run…</span></p>
         <div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="trace" id="trace" aria-live="polite"></div>
       </div>
@@ -705,45 +710,76 @@ animate(orbit,t=>{const o=orbit.getBoundingClientRect(),b=$('#orb').getBoundingC
   const on=l.fire>performance.now();l.p.setAttribute('stroke',on?'rgba(232,213,183,.9)':'rgba(201,184,160,.3)');
   if(on&&!RM){const len=l.p.getTotalLength(),u=1-((t*1.2)%1),pt=l.p.getPointAtLength(u*len);l.c.setAttribute('cx',pt.x);l.c.setAttribute('cy',pt.y);l.c.style.opacity=1}else l.c.style.opacity=0})});
 
-/* ---------- scripted preview trace ---------- */
-const TRACE=[
- {step:0,label:'Read payload',html:'<p>NS-00421 · M3 says true progression at 0.67, inside the tentative band. The cfDNA result conflicts with imaging, so the gate sent the case here.</p>'},
- {step:1,label:'Hypothesis, stated before searching',html:'<p>Rising μ_R (+0.38) with near-flat μ_D (+0.07) suggests growth driven by proliferation. If so, this is more likely true progression than a treatment effect. Check the timing rules for pseudoprogression and what the literature says about proliferation-dominant growth.</p>'},
- {step:2,tool:'pm',label:'PubMed',q:'pseudoprogression versus true progression glioblastoma chemoradiotherapy timing',cites:['PMID · example 1','PMID · example 2','PMID · example 3']},
- {step:3,tool:'rag',label:'Guideline index',q:'RANO progression criteria within 12 weeks of radiotherapy',cites:['RAG · guideline chunk A','RAG · guideline chunk B']},
- {step:4,tool:'ep',label:'Europe PMC',q:'reaction-diffusion proliferation rate glioblastoma recurrence',cites:['PPR · example 1','PMID · example 4']},
- {step:5,tool:'ct',label:'ClinicalTrials.gov',q:'recurrent IDH-wildtype glioblastoma',cites:['NCT · example 1','NCT · example 2']},
- {step:6,label:'Conclusion',verdict:'Uncertain, leaning true progression',claims:[
-  ['ok','Proliferation-dominant growth fits true progression better than a treatment effect.','PMID · example 2'],
-  ['ok','Changes inside the first 12 weeks after radiotherapy need extra caution under RANO.','RAG · guideline chunk A'],
-  ['no','MGMT status would shift the prior.','PMID · example 9 (never retrieved)']]}
-];
-const traceEl=$('#trace'),stepsEl=$$('#steps span');
-function evHTML(e){if(e.tool)return`<div class="ev"><span class="label">${e.label} · query</span><div class="q">${esc(e.q)}</div><div class="cites">${e.cites.map((c,i)=>`<span class="cite" style="animation-delay:${i*120}ms">${esc(c)}</span>`).join('')}</div></div>`;
- if(e.verdict)return`<div class="ev"><span class="label">${e.label}</span><div class="verdict">${esc(e.verdict)}</div>${e.claims.map(([k,t,c],i)=>`<div class="claim"><span class="mark ${k}" style="animation-delay:${300+i*350}ms">${k==='ok'?'✓ grounded':'✗ not grounded'}</span><span>${esc(t)} <span class="cite">${esc(c)}</span></span></div>`).join('')}</div>`;
- return`<div class="ev"><span class="label">${e.label}</span>${e.html}</div>`}
-function renderTraceStatic(){
- orbState.halt=current==='halt';
- if(current==='halt'){traceEl.innerHTML='<div class="halted">The routing gate stopped this case before it reached the agent. M3 escalated and there is no cfDNA sample to cross-check, so a human reviews it. Halts count as deferrals in the evaluation.</div>';stepsEl.forEach(s=>s.classList.remove('done'));return}
- if(current==='gbm'){traceEl.innerHTML='<div class="ev"><span class="label">Not recorded yet</span><p>The preview trace exists for NS-00421 only. Switch to NS-00421 to watch it, or wait for the live connection.</p></div>';stepsEl.forEach(s=>s.classList.remove('done'));return}
- traceEl.innerHTML=TRACE.map(evHTML).join('');stepsEl.forEach(s=>s.classList.add('done'))}
-let runId=0;const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
-async function runTrace(){
- if(current!=='ns'){renderTraceStatic();orbState.heat=1;return}
- const id=++runId;traceEl.innerHTML='';stepsEl.forEach(s=>s.classList.remove('done'));orbState.speed=1.4;
- for(const e of TRACE){if(id!==runId)return;
-  if(e.tool){const sat=$('#s-'+e.tool),l=OL.find(o=>o.s===e.tool);sat.classList.add('fire');l.fire=performance.now()+1600;orbState.heat=1;await wait(500)}
-  else{orbState.heat=.7;await wait(350)}
-  traceEl.insertAdjacentHTML('beforeend',evHTML(e));traceEl.scrollTop=traceEl.scrollHeight;stepsEl[e.step]&&stepsEl[e.step].classList.add('done');
-  await wait(e.verdict?400:1100);if(e.tool)$('#s-'+e.tool).classList.remove('fire')}
+/* ---------- NeuroBio: live run, recorded fallback ---------- */
+const AGENT_URL='';/* the Hugging Face Space URL, e.g. https://USER-neurobio-agent.hf.space ; empty = recorded runs only */
+const CASE_KEY={ns:'ns-00421',gbm:'gbm-001',halt:'halt-example'};
+const TOOL_SAT={search_pubmed:'pm',search_clinical_trials:'ct',search_europe_pmc:'ep',search_review_library:'rag'};
+const TOOL_LABEL={search_pubmed:'PubMed',search_clinical_trials:'ClinicalTrials.gov',search_europe_pmc:'Europe PMC',search_review_library:'Review library'};
+const traceEl=$('#trace'),stepsEl=$$('#steps span'),noteEl=$('#agentnote'),recCache={};
+const HALT_EVENTS=[{type:'start',case:'HALT-EXAMPLE',model:'none',max_tool_rounds:0},{type:'halted',reason:'M3 escalated and no cfDNA result is available. The safety gate stops the agent and asks for human review.'}];
+function setNote(kind,text){noteEl.className='preview-note '+kind;noteEl.innerHTML='<i></i><span>'+esc(text)+'</span>'}
+function stepTo(n){stepsEl.forEach((s,i)=>s.classList.toggle('done',i<=n))}
+const para=t=>esc(t).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+function href(id){let m;if((m=/^PMID:(\d+)$/.exec(id)))return'https://pubmed.ncbi.nlm.nih.gov/'+m[1]+'/';if(/^NCT\d{8}$/.test(id))return'https://clinicaltrials.gov/study/'+id;
+ if(/^PMC\d+$/.test(id))return'https://europepmc.org/article/PMC/'+id;if((m=/^DOI:(.+)$/i.exec(id)))return'https://doi.org/'+m[1];return''}
+function cite(c,i,miss){const h=href(c.id),cls='cite'+(miss?' miss':''),st=`style="animation-delay:${i*90}ms"`,ti=c.title?` title="${esc(c.title)}"`:'';
+ return h&&!miss?`<a class="${cls}" ${st}${ti} href="${h}" target="_blank" rel="noopener">${esc(c.id)}</a>`:`<span class="${cls}" ${st}${ti}>${esc(c.id)}${miss?' · not retrieved':''}</span>`}
+function add(html){traceEl.insertAdjacentHTML('beforeend',html);traceEl.scrollTop=traceEl.scrollHeight;return traceEl.lastElementChild}
+function fire(tool){const k=TOOL_SAT[tool];if(!k)return;const sat=$('#s-'+k),l=OL.find(o=>o.s===k);sat.classList.add('fire');l.fire=performance.now()+1600;orbState.heat=1;setTimeout(()=>sat.classList.remove('fire'),1600)}
+function render(ev,ctx){
+ if(ev.type==='start'){add(`<div class="ev"><span class="label">Read payload · ${esc(ev.case)}</span><p>${ev.max_tool_rounds?`Up to ${ev.max_tool_rounds} search rounds. It writes a hypothesis first, then searches.`:'Checking the routing gate.'}</p></div>`);stepTo(0)}
+ else if(ev.type==='thought'){const t=ev.text.trim(),m=/INITIAL HYPOTHESIS\s*:\s*/i.exec(t),first=!ctx.hyp;ctx.hyp=true;
+  add(`<div class="ev"><span class="label">${first?'Hypothesis, stated before searching':'Reasoning · round '+ev.round}</span>${para(m?t.slice(m.index+m[0].length):t)}</div>`);stepTo(1)}
+ else if(ev.type==='tool_call'){fire(ev.tool);ctx.pending.push(add(`<div class="ev"><span class="label">${esc(TOOL_LABEL[ev.tool]||ev.tool)} · query · round ${ev.round}</span><div class="q">${esc(ev.query)}</div><div class="cites"><span class="cite wait">searching…</span></div></div>`));stepTo(1+Math.min(ev.round,4))}
+ else if(ev.type==='tool_result'){const el=ctx.pending.shift();const box=el?$('.cites',el):$('.cites',add('<div class="ev"><div class="cites"></div></div>'));
+  box.innerHTML=ev.items.length?ev.items.map((c,i)=>cite(c,i)).join(''):'<span class="cite">no results</span>'}
+ else if(ev.type==='final'){stepTo(6);
+  if(!ev.structured){add(`<div class="ev"><span class="label">Conclusion</span>${para(ev.text)}</div>`);return}
+  add(`<div class="ev"><span class="label">Conclusion</span><div class="verdict">${esc(ev.hypothesis)}</div>`+
+   (ev.confidence?`<p class="meta"><b>Confidence</b>${esc(ev.confidence)}</p>`:'')+(ev.alternative?`<p class="meta"><b>Ruled out</b>${esc(ev.alternative)}</p>`:'')+
+   ev.claims.map((c,i)=>`<div class="claim"><span class="mark ${c.grounded?'ok':'no'}" style="animation-delay:${300+i*300}ms">${c.grounded?'✓ grounded':'✗ not grounded'}</span><span>${esc(c.text)}<span class="cites">${c.citations.map((x,j)=>cite(x,j,!x.retrieved)).join('')||'<span class="cite miss">no citation</span>'}</span></span></div>`).join('')+
+   `<p class="check">Citation check: ${ev.cited_and_retrieved} of ${ev.cited} cited IDs were retrieved in this run (${ev.retrieved_total} retrieved in total).</p></div>`)}
+ else if(ev.type==='halted'){orbState.halt=true;stepTo(-1);add(`<div class="halted">${esc(ev.reason)} The agent never ran, so no model calls were made. Halts count as deferrals in the evaluation.</div>`)}
+ else if(ev.type==='stats'){if(ev.llm_calls)add(`<p class="runstats">${ev.tool_rounds} tool rounds · ${ev.llm_calls} model calls · ${(ev.latency_ms/1000).toFixed(1)} s${ev.models&&ev.models.length?' · '+esc(ev.models.join(', ')):''}</p>`)}
+ else if(ev.type==='error'){add(`<div class="halted">${esc(ev.message)}</div>`)}}
+async function loadRecorded(key){if(key in recCache)return recCache[key];
+ try{const r=await fetch('recorded/'+key+'.json');recCache[key]=r.ok?await r.json():null}catch(e){recCache[key]=null}return recCache[key]}
+function resetTrace(){traceEl.innerHTML='';stepTo(-1);orbState.halt=false}
+async function showRecorded(key,id,animated,reason){
+ let rec=await loadRecorded(key);if(id!==runId)return;
+ if(!rec&&key==='halt-example')rec={events:HALT_EVENTS,recorded_at:''};
+ resetTrace();
+ if(!rec){setNote('warn',reason||'The live agent is not connected yet.');add(`<div class="ev"><span class="label">No recording yet</span><p>There is no saved run for this case yet.</p></div>`);return}
+ const when=rec.recorded_at?rec.recorded_at.slice(0,10):'';
+ setNote('warn',key==='halt-example'?'Safety gate example. The agent is not called for this case.':`Recorded real run${when?' from '+when:''}: a saved trace of an actual NeuroBio run, replayed. ${reason||''}`.trim());
+ const ctx={pending:[]};if(animated){orbState.speed=1.4;orbState.heat=1}
+ for(const ev of rec.events){if(id!==runId)return;if(animated&&!RM)await wait(ev.type==='tool_result'?900:ev.type==='tool_call'?600:ev.type==='final'?500:800);render(ev,ctx)}
  orbState.speed=.25}
+async function readSSE(body,onEv,stale){const rd=body.getReader(),dec=new TextDecoder();let buf='';
+ for(;;){const{value,done}=await rd.read();if(done||stale()){try{rd.cancel()}catch(e){}break}buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);for(const ln of chunk.split('\n'))if(ln.startsWith('data: ')){try{onEv(JSON.parse(ln.slice(6)))}catch(e){}}}}}
+let runId=0;const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+async function runTrace(){const id=++runId,key=CASE_KEY[current];
+ if(!AGENT_URL){await showRecorded(key,id,true,'The live agent is not connected yet.');return}
+ resetTrace();orbState.speed=1.4;orbState.heat=1;
+ setNote('live','Connecting to the live agent…');add('<div class="ev"><span class="label">Sending payload</span><p>Waiting for NeuroBio…</p></div>');
+ const wake=setTimeout(()=>{if(id===runId)setNote('live','Waking the agent. The free server sleeps when idle, so the first run can take a minute.')},5000);
+ let reason='',got=false;
+ try{const r=await fetch(AGENT_URL.replace(/\/$/,'')+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case:key})});
+  if(r.ok&&r.body){const ctx={pending:[]};
+   await readSSE(r.body,ev=>{if(id!==runId)return;if(!got){got=true;clearTimeout(wake);resetTrace();setNote('live','Live run: this trace is streaming from NeuroBio right now.')}if(ev.type!=='done')render(ev,ctx)},()=>id!==runId)}
+  else{const j=await r.json().catch(()=>({}));reason=(j.message||'The live agent is unavailable right now.')+' Showing a recorded run instead.'}}
+ catch(e){reason='The live agent could not be reached. Showing a recorded run instead.'}
+ clearTimeout(wake);orbState.speed=.25;
+ if(!got&&id===runId)await showRecorded(key,id,true,reason)}
+function renderTraceStatic(){const id=++runId;showRecorded(CASE_KEY[current],id,false,AGENT_URL?'Press Run for a live one.':'')}
 $('#run').onclick=runTrace;
 $$('[data-run]').forEach(a=>a.addEventListener('click',()=>setTimeout(runTrace,700)));
 
 /* ---------- case switching + tilt ---------- */
 function setCase(k){current=k;counted.clear();
  $$('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===k)));
- setValues(false);resetBars();lit.clear();lightPipeline();renderMini();renderFull();renderTraceStatic();orbState.heat=1;runId++}
+ setValues(false);resetBars();lit.clear();lightPipeline();renderMini();renderFull();renderTraceStatic();orbState.heat=1}
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>{setCase(b.dataset.case);if(b.classList.contains('case'))$('#pipeline').scrollIntoView({behavior:RM?'auto':'smooth'})}));
 if(!RM)$$('.case').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(u-.5)*16}deg) rotateX(${(.5-v)*12}deg) translateZ(0)`;c.style.setProperty('--mx',u*100+'%');c.style.setProperty('--my',v*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
 $$('.mcard').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
