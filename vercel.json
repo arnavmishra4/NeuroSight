@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "echo static site in public/",
+  "buildCommand": "echo PWD=$PWD; ls -la; ls -la public || true; ls -la .. | head -30",
   "outputDirectory": "public"
 }
