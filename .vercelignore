@@ -1,3 +1,11 @@
-agent/
+# Vercel only serves the static page; the agent runs on Render.
+agent/neurobio
+agent/cases
+agent/library
+agent/tests
+agent/*.py
+agent/requirements.txt
+agent/README.md
+agent/.env
 render.yaml
 README.md
