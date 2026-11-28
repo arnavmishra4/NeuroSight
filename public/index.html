@@ -711,7 +711,7 @@ animate(orbit,t=>{const o=orbit.getBoundingClientRect(),b=$('#orb').getBoundingC
   if(on&&!RM){const len=l.p.getTotalLength(),u=1-((t*1.2)%1),pt=l.p.getPointAtLength(u*len);l.c.setAttribute('cx',pt.x);l.c.setAttribute('cy',pt.y);l.c.style.opacity=1}else l.c.style.opacity=0})});
 
 /* ---------- NeuroBio: live run, recorded fallback ---------- */
-const DEPLOYED_AGENT_URL='';/* the Render URL, e.g. https://neurobio-agent.onrender.com ; empty = recorded runs only */
+const DEPLOYED_AGENT_URL='https://neurobio-agent.onrender.com';/* the Render URL, e.g. https://neurobio-agent.onrender.com ; empty = recorded runs only */
 const AGENT_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8000':DEPLOYED_AGENT_URL;
 const CASE_KEY={ns:'ns-00421',gbm:'gbm-001',halt:'halt-example'};
 const TOOL_SAT={search_pubmed:'pm',search_clinical_trials:'ct',search_europe_pmc:'ep',search_review_library:'rag'};
@@ -763,7 +763,7 @@ let runId=0;const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 async function runTrace(){const id=++runId,key=CASE_KEY[current];
  if(!AGENT_URL){await showRecorded(key,id,true,'The live agent is not connected yet.');return}
  resetTrace();orbState.speed=1.4;orbState.heat=1;
- setNote('live','Connecting to the live agent…');add('<div class="ev"><span class="label">Sending payload</span><p>Waiting for NeuroBio…</p></div>');
+ setNote('live','Connecting to the live agent… A full run takes 1–2 minutes.');add('<div class="ev"><span class="label">Sending payload</span><p>Waiting for NeuroBio…</p></div>');
  const wake=setTimeout(()=>{if(id===runId)setNote('live','Waking the agent. The free server sleeps when idle, so the first run can take a minute.')},5000);
  let reason='',got=false;
  try{const r=await fetch(AGENT_URL.replace(/\/$/,'')+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case:key})});

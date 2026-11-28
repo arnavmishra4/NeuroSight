@@ -142,7 +142,7 @@ def run_case(case: dict) -> Iterator[dict]:
     t0 = time.time()
     case_id = case.get("patient_id") or case.get("case_id") or "unknown"
     ok, reason = should_run(case)
-    yield {"type": "start", "case": case_id, "model": MODEL if ok else "none", "max_tool_rounds": MAX_TOOL_ROUNDS if ok else 0}
+    yield {"type": "start", "case": case_id, "requested_model": MODEL if ok else "none", "max_tool_rounds": MAX_TOOL_ROUNDS if ok else 0}
     if not ok:
         yield {"type": "halted", "reason": reason}
         yield {"type": "stats", "tool_rounds": 0, "llm_calls": 0, "latency_ms": int((time.time() - t0) * 1000)}

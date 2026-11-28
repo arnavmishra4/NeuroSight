@@ -3,7 +3,7 @@
 The public front page for NeuroSight (a brain-tumour MRI pipeline) and NeuroBio (a literature-reasoning AI agent).
 
 - **NeuroSight modules (M1–M5)** are in active research. The page replays saved example outputs and labels every module card with what it is.
-- **NeuroBio** is the live part: it takes the pipeline's payload JSON, searches PubMed, ClinicalTrials.gov, Europe PMC and a guideline index, and returns a conclusion where every citation is checked against what it actually retrieved.
+- **NeuroBio** is the live part: it takes the pipeline's payload JSON, searches PubMed, ClinicalTrials.gov, Europe PMC and a library of 13 neuro-oncology review articles, and returns a conclusion where every citation is checked against what it actually retrieved.
 
 The site is a single static `public/index.html` (no build step). Fonts load from Google Fonts; everything else is inline.
 
