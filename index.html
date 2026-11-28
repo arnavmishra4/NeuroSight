@@ -711,7 +711,8 @@ animate(orbit,t=>{const o=orbit.getBoundingClientRect(),b=$('#orb').getBoundingC
   if(on&&!RM){const len=l.p.getTotalLength(),u=1-((t*1.2)%1),pt=l.p.getPointAtLength(u*len);l.c.setAttribute('cx',pt.x);l.c.setAttribute('cy',pt.y);l.c.style.opacity=1}else l.c.style.opacity=0})});
 
 /* ---------- NeuroBio: live run, recorded fallback ---------- */
-const AGENT_URL='';/* the Hugging Face Space URL, e.g. https://USER-neurobio-agent.hf.space ; empty = recorded runs only */
+const DEPLOYED_AGENT_URL='';/* the Render URL, e.g. https://neurobio-agent.onrender.com ; empty = recorded runs only */
+const AGENT_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8000':DEPLOYED_AGENT_URL;
 const CASE_KEY={ns:'ns-00421',gbm:'gbm-001',halt:'halt-example'};
 const TOOL_SAT={search_pubmed:'pm',search_clinical_trials:'ct',search_europe_pmc:'ep',search_review_library:'rag'};
 const TOOL_LABEL={search_pubmed:'PubMed',search_clinical_trials:'ClinicalTrials.gov',search_europe_pmc:'Europe PMC',search_review_library:'Review library'};
