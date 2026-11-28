@@ -765,12 +765,13 @@ async function runTrace(){const id=++runId,key=CASE_KEY[current];
  resetTrace();orbState.speed=1.4;orbState.heat=1;
  setNote('live','Connecting to the live agent… A full run takes 1–2 minutes.');add('<div class="ev"><span class="label">Sending payload</span><p>Waiting for NeuroBio…</p></div>');
  const wake=setTimeout(()=>{if(id===runId)setNote('live','Waking the agent. The free server sleeps when idle, so the first run can take a minute.')},5000);
- let reason='',got=false;
+ let reason='',got=false,fin=false;
  try{const r=await fetch(AGENT_URL.replace(/\/$/,'')+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case:key})});
   if(r.ok&&r.body){const ctx={pending:[]};
-   await readSSE(r.body,ev=>{if(id!==runId)return;if(!got){got=true;clearTimeout(wake);resetTrace();setNote('live','Live run: this trace is streaming from NeuroBio right now.')}if(ev.type!=='done')render(ev,ctx)},()=>id!==runId)}
+   await readSSE(r.body,ev=>{if(id!==runId)return;if(!got){got=true;clearTimeout(wake);resetTrace();setNote('live','Live run: this trace is streaming from NeuroBio right now.')}if(ev.type==='final'||ev.type==='halted')fin=true;if(ev.type!=='done')render(ev,ctx)},()=>id!==runId)}
   else{const j=await r.json().catch(()=>({}));reason=(j.message||'The live agent is unavailable right now.')+' Showing a recorded run instead.'}}
  catch(e){reason='The live agent could not be reached. Showing a recorded run instead.'}
+ if(got&&!fin){got=false;reason='The live agent hit an error. Showing a recorded run instead.'}
  clearTimeout(wake);orbState.speed=.25;
  if(!got&&id===runId)await showRecorded(key,id,true,reason)}
 function renderTraceStatic(){const id=++runId;showRecorded(CASE_KEY[current],id,false,AGENT_URL?'Press Run for a live one.':'')}
