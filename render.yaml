@@ -1,0 +1,17 @@
+# Render blueprint: runs the NeuroBio agent API from the agent/ folder (free plan).
+services:
+  - type: web
+    name: neurobio-agent
+    runtime: python
+    plan: free
+    rootDir: agent
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GOOGLE_API_KEY
+        sync: false   # entered by hand in the Render dashboard, never stored in the repo
+      - key: ALLOWED_ORIGINS
+        value: "*"

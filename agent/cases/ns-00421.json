@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2025-07-01T14:32:00Z",
+  "patient_id": "NS-00421",
+  "session_id": "sess-20250701-001",
+  "scan_number": 2,
+
+  "path": {
+    "mri": true,
+    "cfdna": true
+  },
+
+  "m1": {
+    "segmentation_confidence": 0.91,
+    "quality_gate_passed": true,
+    "r_t1gd_cm": 2.3,
+    "r_flair_cm": 3.8,
+    "r_ratio": 1.65,
+    "volume_enhancing_cc": 12.4,
+    "volume_edema_cc": 34.7,
+    "volume_necrotic_cc": 3.1,
+    "radiomics_features": {
+      "enhancing_core": {
+        "mean_intensity": 182.4,
+        "entropy": 2.31,
+        "surface_area_cm2": 18.9
+      },
+      "edema": {
+        "mean_intensity": 134.1,
+        "entropy": 2.87,
+        "surface_area_cm2": 51.2
+      }
+    }
+  },
+
+  "m2": {
+    "pinn_converged": true,
+    "fallback_mode": false,
+    "mu_d": 1.08,
+    "mu_r": 1.19,
+    "gamma": 1.10,
+    "scan_1": {
+      "mu_d": 1.01,
+      "mu_r": 0.81,
+      "gamma": 0.80,
+      "timestamp": "2025-04-15T09:00:00Z"
+    },
+    "deltas": {
+      "delta_mu_d": 0.07,
+      "delta_mu_r": 0.38,
+      "delta_gamma": 0.30,
+      "delta_t_days": 56
+    }
+  },
+
+  "m3": {
+    "fired": true,
+    "confidence_band": "MID",
+    "action": "TENTATIVE",
+    "escalate": false,
+    "progression_class": "True_Progression",
+    "confidence": 0.67,
+    "entropy": 0.61,
+    "class_probabilities": {
+      "True_Progression": 0.67,
+      "Treatment_Working": 0.21,
+      "Treatment_Failing": 0.12
+    },
+    "input_features": {
+      "delta_mu_r": 0.38,
+      "delta_mu_d": 0.07,
+      "delta_gamma": 0.30,
+      "volume_delta": 0.18,
+      "edema_delta": 0.09
+    },
+    "delta_pattern_flag": "proliferation_dominant_true_progression",
+    "note": "Tentative — agent weights literature search higher than classification output"
+  },
+
+  "m5": {
+    "gbm_detected": true,
+    "detection_confidence": 0.88,
+    "fragment_uncertainty": 0.12,
+    "cell_type_of_origin": {
+      "neuronal_fraction": 0.61,
+      "microglial_fraction": 0.22,
+      "other_fraction": 0.17
+    },
+    "clinical_subtype": "GBM_IDH_wildtype",
+    "report_summary": "cfDNA methylation profile consistent with GBM IDH-wildtype. Neuronal fraction 61% (reference: healthy plasma <8%). High-confidence CNS tumor signal detected."
+  },
+
+  "consensus": {
+    "fires": true,
+    "agreement": false,
+    "status": "contradiction",
+    "mri_signal": "True_Progression",
+    "cfdna_signal": "GBM_IDH_wildtype_detected",
+    "contradiction_detail": null,
+    "agent_instruction": "Treat contradiction as primary hypothesis driver. Search literature on cfDNA-positive MRI-pseudoprogression discordance. Recommend pathology review + repeat MRI in 4 weeks."
+  },
+
+  "treatment": {
+    "rt_dose_gy": 60.0,
+    "tmz_cycles_completed": 3,
+    "days_since_rt_end": 56,
+    "current_regimen": "TMZ_maintenance",
+    "prior_treatments": ["RT", "TMZ_concomitant"],
+    "known_mgmt_status": "unmethylated",
+    "known_idh_status": "wildtype"
+  },
+
+  "routing": {
+    "neurobio_agent_should_run": true,
+    "input_mode": "biophysics_and_class",
+    "confidence_context": "MID",
+    "treat_class_as_tentative": true,
+    "consensus_contradiction_active": false,
+    "agent_instructions": [
+      "M3 confidence is MID (0.67). Classification is tentative — weight literature evidence higher than model output.",
+      "cfDNA confirms GBM IDH-wildtype with 0.88 confidence. Use this as supporting biological context.",
+      "Delta pattern: proliferation-dominant (delta_mu_r=+0.38, delta_mu_d=+0.07). Hypothesis should address TMZ resistance in IDH-wildtype GBM.",
+      "Known MGMT status: unmethylated. Prioritise MGMT-related resistance mechanisms in PubMed search.",
+      "Patient is 56 days post-RT, 3rd TMZ cycle. Evaluate TMZ resistance timeline in hypothesis.",
+      "Search ClinicalTrials for: GBM IDH-wildtype recurrent TMZ-resistant.",
+      "Max reasoning loop iterations: 3."
+    ]
+  }
+}

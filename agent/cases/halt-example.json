@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "patient_id": "HALT-EXAMPLE",
+  "note": "Illustrative routing example. No measurements; it exists only to show the safety gate.",
+  "path": { "mri": true, "cfdna": false },
+  "m3": { "fired": true, "escalate": true },
+  "m5": null,
+  "routing": {
+    "neurobio_agent_should_run": false,
+    "halt_reason": "M3 escalated and no cfDNA result is available. The safety gate stops the agent and asks for human review."
+  }
+}

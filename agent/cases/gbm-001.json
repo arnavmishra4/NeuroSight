@@ -1,0 +1,58 @@
+{
+  "case_id": "GBM-001",
+  "generated_at": "2026-05-19T16:54:51.950784",
+  "scan_index": 4,
+  "date": "2025-06-27",
+  "dominant_signal": "True Progression",
+  "confidence": 0.87,
+  "key_parameters": {
+    "mu_R": 1.25,
+    "mu_D": 1.12,
+    "gamma": 1.12,
+    "delta_mu_R": 0.06,
+    "delta_mu_D": 0.04,
+    "delta_gamma": 0.02
+  },
+  "volumes": {
+    "enhancing_core_cc": 29.1,
+    "edema_cc": 51.2,
+    "necrotic_core_cc": 7.8,
+    "pinn_predicted_cc": 27.3,
+    "pinn_discrepancy_cc": 1.8
+  },
+  "molecular_profile": "IDH-wildtype, MGMT unmethylated. Post-surgical baseline.",
+  "treatment_at_scan": "TMZ + RT (concurrent phase)",
+  "weeks_post_RT": 0,
+  "TMZ_cycles_completed": 0,
+  "agent_search_context": "true-progression, proliferation-dominant, invasion-dominant, MGMT-unmethylated, IDH-wildtype, TMZ-refractory-risk",
+  "m3_classification_history": [
+    {
+      "scan": 2,
+      "date": "2025-03-07",
+      "classification": "True Progression",
+      "confidence": 0.81,
+      "delta_mu_R": 0.07,
+      "delta_mu_D": 0.06,
+      "delta_gamma": -0.01
+    },
+    {
+      "scan": 3,
+      "date": "2025-05-02",
+      "classification": "Treatment Failing",
+      "confidence": 0.78,
+      "delta_mu_R": -0.02,
+      "delta_mu_D": 0.05,
+      "delta_gamma": -0.07
+    },
+    {
+      "scan": 4,
+      "date": "2025-06-27",
+      "classification": "True Progression",
+      "confidence": 0.87,
+      "delta_mu_R": 0.06,
+      "delta_mu_D": 0.04,
+      "delta_gamma": 0.02
+    }
+  ],
+  "full_report_path": "reports/GBM-001_full_report.md"
+}
