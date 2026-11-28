@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroSight</title>
 <meta name="description" content="NeuroSight + NeuroBio: a brain-tumour MRI pipeline handing its outputs to a literature-searching AI agent that cites and checks every source. Research use only.">
 <meta property="og:title" content="NeuroSight + NeuroBio">
@@ -237,6 +242,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding-bloc
   html{scroll-behavior:auto}
 }
 </style>
+</head>
+<body>
 
 <div class="dots" aria-hidden="true"></div>
 <canvas class="grain" id="grain" aria-hidden="true"></canvas>
@@ -745,3 +752,6 @@ $$('.mcard').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundi
 setValues(false);renderMini();renderTraceStatic();onScroll();
 })();
 </script>
+
+</body>
+</html>
