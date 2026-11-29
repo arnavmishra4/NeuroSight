@@ -5,7 +5,7 @@ The public front page for NeuroSight (a brain-tumour MRI pipeline) and NeuroBio 
 - **NeuroSight modules (M1–M5)** are in active research. The page shows the pipeline with saved example outputs and labels each module with its status.
 - **NeuroBio** is the live part: it takes the pipeline's payload JSON, searches PubMed, ClinicalTrials.gov, Europe PMC and a library of 13 neuro-oncology review articles, and returns a conclusion where every citation is checked against what it actually retrieved.
 
-The site is a single static `public/index.html` (no build step). Fonts load from Google Fonts; everything else is inline.
+The site is four static pages in `public/` (overview, pipeline, agent, status; no build step). Fonts load from Google Fonts; everything else is inline.
 
 ## Run locally
 Serve the folder: `python -m http.server -d public 5500`.

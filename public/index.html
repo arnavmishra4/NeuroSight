@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NeuroSight</title>
+<title>NeuroSight: from an MRI scan to a checked answer</title>
 <meta name="description" content="NeuroSight + NeuroBio: a brain-tumour MRI pipeline handing its outputs to a literature-searching AI agent that cites and checks every source. Research use only.">
 <meta property="og:title" content="NeuroSight + NeuroBio">
 <meta property="og:description" content="From an MRI scan to a cited answer. Saved module outputs, live agent reasoning.">
@@ -246,6 +246,34 @@ a.cite{text-decoration:none;transition:border-color .3s,color .3s}a.cite:hover{b
 .cite.miss{border-color:rgba(248,113,113,.5);color:var(--bad)}.cite.wait{opacity:.6;border-style:dashed}
 .claim .cites{margin-top:6px}.ev .meta{font-size:12.5px;color:var(--fg-2);margin:8px 0 0}.ev .meta b{color:var(--gold-l);font-weight:600;margin-right:8px}
 .ev .check{font:11.5px/1.5 var(--f-mono);color:var(--fg-3);margin:12px 0 0}.runstats{font:11.5px/1.4 var(--f-mono);color:var(--fg-3);margin:0}
+
+.hero.sub{min-height:min(62vh,620px)}
+.hero.sub .wrap{padding-block:150px 70px}
+.hero.sub h1{font-size:clamp(2.4rem,6vw,4.8rem);max-width:16ch}
+.links a[aria-current="page"]{color:var(--fg)}
+.links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold-l)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles a{display:block;padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(14,13,12,.75);text-decoration:none;color:var(--fg-2);transition:border-color .3s,transform .3s}
+.tiles a:hover{border-color:var(--gold-l);transform:translateY(-3px)}
+.tiles h3{color:var(--fg);font-size:1.45rem;margin:14px 0 6px}
+.tiles p{margin:0;font-size:.95rem}
+.mods{display:grid;gap:14px}
+.mod{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;padding:26px 28px;border-radius:22px;border:1px solid var(--line);background:rgba(14,13,12,.75);scroll-margin-top:110px}
+.mod h3{font-size:1.6rem;margin:12px 0 0;color:var(--fg)}
+.mod p{margin:0 0 8px;color:var(--fg-2)}
+.mod .note{font-size:.9rem;color:rgba(201,184,160,.85)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:f}
+.flow li{counter-increment:f;padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(14,13,12,.75);color:var(--fg-2);font-size:.95rem}
+.flow li::before{content:counter(f,decimal-leading-zero);display:block;font:600 1.6rem/1 var(--f-display);font-style:italic;color:var(--gold-l);margin-bottom:12px}
+.flow b{color:var(--fg);display:block;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cols>div{padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(14,13,12,.75)}
+.cols ul{margin:14px 0 0;padding-left:18px;color:var(--fg-2)}
+.cols li{margin-bottom:10px}
+.cols li b{color:var(--fg)}
+.cta-band{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:34px;border-radius:26px;border:1px solid var(--line);background:rgba(14,13,12,.75)}
+.cta-band h3{color:var(--fg);font-size:1.8rem;margin:0}
+@media (max-width:900px){.tiles,.cols,.flow{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 </head>
 <body>
@@ -258,11 +286,11 @@ a.cite{text-decoration:none;transition:border-color .3s,color .3s}a.cite:hover{b
 <header class="top">
   <nav class="nav" aria-label="Main">
     <div class="wrap in">
-      <a class="brand" href="#top">NeuroSight<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path id="brandwave" d="M0 4 Q 7.5 0 15 4 T 30 4 T 45 4 T 60 4 T 75 4 T 90 4 T 105 4 T 120 4"/></svg></a>
+      <a class="brand" href="index.html">NeuroSight<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path id="brandwave" d="M0 4 Q 7.5 0 15 4 T 30 4 T 45 4 T 60 4 T 75 4 T 90 4 T 105 4 T 120 4"/></svg></a>
       <div class="links">
-        <a href="#pipeline">Pipeline</a><a href="#agent">Live agent</a><a href="https://github.com/arnavmishra4/NeuroSight" target="_blank" rel="noopener">GitHub</a>
+        <a data-page="index" href="index.html">Overview</a><a data-page="pipeline" href="pipeline.html">Pipeline</a><a data-page="agent" href="agent.html">Agent</a><a data-page="status" href="status.html">Status</a><a href="https://github.com/arnavmishra4/NeuroSight" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <a class="btn btn-solid mag" href="#agent" data-run>Run the agent</a>
+      <a class="btn btn-solid mag" href="agent.html">Run the agent</a>
     </div>
   </nav>
   <div class="progress" aria-hidden="true"></div>
@@ -274,147 +302,52 @@ a.cite{text-decoration:none;transition:border-color .3s,color .3s}a.cite:hover{b
   <div class="wrap">
     <span class="livepill"><i></i><b>LIVE</b> AI research agent</span>
     <h1 class="split" aria-label="From an MRI scan to a checked answer.">From an MRI scan to a <span class="shimmer">checked</span> answer.</h1>
-    <p class="lede">Imaging models read the scans. An AI agent searches the literature live and cites only what it actually found.</p>
-    <div class="cta">
-      <a class="btn btn-solid mag" href="#pipeline">See the pipeline</a>
-      <a class="btn btn-line mag" href="#agent" data-run>Run the agent</a>
-    </div>
+    <p class="lede">Imaging models read the scans. An AI agent searches the medical literature live and cites only what it actually found.</p>
+    <div class="cta"><a class="btn btn-solid mag" href="pipeline.html">See the pipeline</a><a class="btn btn-line mag" href="agent.html">Run the agent</a></div>
   </div>
 </section>
 
-<div class="weave" aria-hidden="true"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path stroke="rgba(201,184,160,.5)" d="M0 30 C 150 0 150 60 300 30 S 450 0 600 30 S 750 60 900 30 S 1050 0 1200 30 S 1350 60 1500 30 S 1650 0 1800 30 S 1950 60 2100 30 S 2250 0 2400 30"/><path stroke="rgba(167,139,113,.35)" d="M0 34 C 200 60 200 4 400 34 S 600 60 800 34 S 1000 4 1200 34 S 1400 60 1600 34 S 1800 4 2000 34 S 2200 60 2400 34"/></svg></div>
-
-<section class="sec" id="pipeline">
+<section class="sec" id="built">
   <div class="wrap">
     <div class="head reveal">
       <span class="label">What's being built</span>
-      <h2>Five models, one <span class="gold">handoff</span>.</h2>
-      <p class="lede">Each model hands its output to the next. Unclear cases stop for a human. Click a card for details.</p>
+      <h2>Five models and an <span class="gold">agent</span>.</h2>
+      <p class="lede">Imaging models measure the tumour and how it is changing. The agent turns that into a cited answer, or hands the case to a human.</p>
     </div>
-    <div class="casebar" role="group" aria-label="Case">
-      <span class="label" style="margin-right:6px">Case</span>
-      <button class="chip" data-case="ns" aria-pressed="true">NS-00421</button>
-      <button class="chip" data-case="gbm" aria-pressed="false">GBM-001</button>
-      <button class="chip" data-case="halt" aria-pressed="false">Halt case</button>
-    </div>
-    <div class="graph" id="graph">
-      <svg id="wires" aria-hidden="true"></svg>
-
-      <button class="card" id="c-m1" data-mod="m1">
-        <span class="tag t-model"><i></i>Trained model · example values</span>
-        <h3>M1 Segmentation</h3><span class="sub">3D Res-U-Net · BraTS 2024</span>
-        <canvas class="viz" id="v-m1" aria-label="Illustrative axial slice with tumour outline"></canvas>
-        <dl class="kv"><dt>Enhancing</dt><dd><span data-k="m1.enh"></span> cc</dd><dt>Edema</dt><dd><span data-k="m1.ede"></span> cc</dd><dt>Necrotic</dt><dd><span data-k="m1.nec"></span> cc</dd><dt>Confidence</dt><dd data-k="m1.conf"></dd><dt>Quality gate</dt><dd data-k="m1.gate"></dd></dl>
-      </button>
-
-      <button class="card" id="c-m2" data-mod="m2">
-        <span class="tag t-ex"><i></i>Example values</span>
-        <h3>M2 Growth model</h3><span class="sub">Fisher-KPP PINN · adapted</span>
-        <canvas class="viz" id="v-m2" aria-label="Travelling growth front between two scans"></canvas>
-        <dl class="kv"><dt>μ_D · Δ</dt><dd><span data-k="m2.mud"></span> · <span data-k="m2.dmud"></span></dd><dt>μ_R · Δ</dt><dd><span data-k="m2.mur"></span> · <span data-k="m2.dmur"></span></dd><dt>γ · Δ</dt><dd><span data-k="m2.gam"></span> · <span data-k="m2.dgam"></span></dd><dt>Interval</dt><dd><span data-k="m2.days"></span> days</dd><dt>PINN</dt><dd data-k="m2.conv"></dd></dl>
-      </button>
-
-      <button class="card" id="c-m3" data-mod="m3">
-        <span class="tag t-ex"><i></i>Example values</span>
-        <h3>M3 Classifier</h3><span class="sub">XGBoost + MLP · progression</span>
-        <div class="bars">
-          <div class="bar"><div class="row"><span>True progression</span><span class="mono" data-k="m3.tp"></span></div><div class="t"><div class="f" data-w="m3.tp"></div></div></div>
-          <div class="bar"><div class="row"><span>Treatment working</span><span class="mono" data-k="m3.tw"></span></div><div class="t"><div class="f" data-w="m3.tw"></div></div></div>
-          <div class="bar"><div class="row"><span>Treatment failing</span><span class="mono" data-k="m3.tf"></span></div><div class="t"><div class="f" data-w="m3.tf"></div></div></div>
-        </div>
-        <dl class="kv"><dt>Band</dt><dd data-k="m3.band"></dd></dl>
-      </button>
-
-      <button class="card" id="c-gate" data-mod="gate">
-        <span class="tag t-ex"><i></i>Example routing</span>
-        <h3>Routing gate</h3><span class="sub">Safety and consensus rules</span>
-        <div class="gate" aria-hidden="true"><div class="core"></div><div class="door l"></div><div class="door r"></div></div>
-        <div class="gtext" data-k="gate.text"></div>
-      </button>
-
-      <div class="legend">
-        <span class="label">Status</span>
-        <div><span class="tag t-model"><i></i>Trained model</span>Trained; showing example values.</div>
-        <div><span class="tag t-ex"><i></i>Example values</span>In research; example values.</div>
-        <div><span class="tag t-live"><i></i>Live</span>Runs on request.</div>
-      </div>
-
-      <button class="card" id="c-m5" data-mod="m5">
-        <span class="tag t-ex"><i></i>Example values · synthetic</span>
-        <h3>M5 cfDNA</h3><span class="sub">Methylation classifier · side path</span>
-        <canvas class="viz" id="v-m5" aria-label="Rotating DNA helix"></canvas>
-        <dl class="kv"><dt>GBM detected</dt><dd data-k="m5.det"></dd><dt>Subtype</dt><dd data-k="m5.sub"></dd><dt>Neuronal fraction</dt><dd data-k="m5.neu"></dd></dl>
-      </button>
-
-      <button class="card" id="c-payload" data-mod="payload">
-        <span class="tag t-ex"><i></i>Saved output</span>
-        <h3>Payload JSON</h3><span class="sub">The contract between the halves</span>
-        <div class="json-mini" id="mini"></div>
-        <span class="gtext" data-k="payload.text"></span>
-      </button>
+    <div class="tiles">
+      <a href="pipeline.html#m1"><span class="tag t-model"><i></i>Trained</span><h3>M1 Segmentation</h3><p>Outlines the tumour in 3D MRI.</p></a>
+      <a href="pipeline.html#m2"><span class="tag t-ex"><i></i>In research</span><h3>M2 Growth model</h3><p>Estimates how fast it spreads and grows.</p></a>
+      <a href="pipeline.html#m3"><span class="tag t-ex"><i></i>In research</span><h3>M3 Classifier</h3><p>Calls true progression, with a confidence band.</p></a>
+      <a href="pipeline.html#gate"><span class="tag t-ex"><i></i>Rules</span><h3>Routing gate</h3><p>Sends unclear cases to a human.</p></a>
+      <a href="pipeline.html#m5"><span class="tag t-ex"><i></i>Synthetic only</span><h3>M5 cfDNA</h3><p>Reads tumour DNA in blood.</p></a>
+      <a href="agent.html"><span class="tag t-live"><i></i>Live</span><h3>NeuroBio agent</h3><p>Searches the literature and checks every citation.</p></a>
     </div>
   </div>
 </section>
 
-<div class="weave" aria-hidden="true"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path stroke="rgba(201,184,160,.5)" d="M0 30 C 150 60 150 0 300 30 S 450 60 600 30 S 750 0 900 30 S 1050 60 1200 30 S 1350 0 1500 30 S 1650 60 1800 30 S 1950 0 2100 30 S 2250 60 2400 30"/></svg></div>
-
-<section class="sec" id="agent">
+<section class="sec" id="go">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="label">NeuroBio · live agent</span>
-      <h2>It states a hypothesis, then goes <span class="gold">looking</span>.</h2>
-      <p class="lede">It reads the pipeline's output, makes a guess, searches four sources and marks every citation it can back up.</p>
-    </div>
-    <div class="console">
-      <div class="orbit" id="orbit">
-        <svg id="links2" aria-hidden="true"></svg>
-        <div class="sat" id="s-pm"><span class="label">Tool</span><b>PubMed</b><small>Abstracts with PMIDs</small></div>
-        <div class="sat" id="s-ct"><span class="label">Tool</span><b>ClinicalTrials.gov</b><small>Trials with NCT IDs</small></div>
-        <div class="sat" id="s-ep"><span class="label">Tool</span><b>Europe PMC</b><small>Papers and preprints</small></div>
-        <div class="sat" id="s-rag"><span class="label">Tool</span><b>Review library</b><small>13 neuro-oncology reviews</small></div>
-        <canvas id="orb" aria-label="NeuroBio agent orb"></canvas>
-      </div>
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <span class="tag t-live"><i></i>Agent</span>
-          <button class="btn btn-solid mag" id="run">Run on this case</button>
-        </div>
-        <p class="preview-note warn" id="agentnote"><i></i><span>Loading the latest run…</span></p>
-        <div class="steps" id="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="trace" id="trace" aria-live="polite"></div>
-      </div>
-    </div>
+    <div class="cta-band reveal"><h3>Watch the agent work a case.</h3><a class="btn btn-solid mag" href="agent.html">Run the agent</a></div>
   </div>
 </section>
 
-<section class="sec" id="method">
-  <div class="wrap">
-    <div class="method">
-      <div class="mcard"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 38 L8 8 M8 38 L40 38"/><path d="M13 30 L20 22 L27 26 L37 13"/></svg><h3>Reads the scan results</h3><p>Tumour size, growth and the classifier's call.</p></div>
-      <div class="mcard"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 30 C 12 10, 20 10, 23 23 S 34 36, 42 16"/><circle cx="23" cy="23" r="3"/></svg><h3>Searches 4 sources live</h3><p>PubMed, ClinicalTrials.gov, Europe PMC, a review library.</p></div>
-      <div class="mcard"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18"/><path d="M15 23 l6 6 l11 -13"/></svg><h3>Checks every citation</h3><p>Unclear cases go to a human instead.</p></div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
   <svg style="position:absolute;left:0;top:-1px;width:100%;height:20px" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path id="footwave" fill="none" stroke="rgba(201,184,160,.45)" stroke-width="1" d="M0 10 L1200 10"/></svg>
   <div class="wrap">
-    <div class="disclaimer"><span><b>Research use only.</b> Not medical advice. Example cases describe no real patient. M1 trained on BraTS 2024; M2 adapted from Zhang et al. 2025.</span><a href="https://github.com/arnavmishra4/NeuroSight" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="foot">
+      <div><a class="brand" href="index.html" style="display:inline-block">NeuroSight</a><p style="max-width:42ch;margin-top:14px">A brain-tumour imaging pipeline and a literature-reasoning agent, built as one research system.</p></div>
+      <div><span class="label">Explore</span><div style="margin-top:14px"><a href="index.html">Overview</a><a href="pipeline.html">Pipeline</a><a href="agent.html">Agent</a><a href="status.html">Status</a></div></div>
+      <div><span class="label">Credits</span><p style="margin-top:14px">M1 trained on BraTS 2024 data. M2 adapted from Zhang et al., Medical Image Analysis 2025.</p><a href="https://github.com/arnavmishra4/NeuroSight" target="_blank" rel="noopener">GitHub · NeuroSight</a></div>
+    </div>
+    <div class="disclaimer"><span><b>Research use only.</b> Not medical advice.</span><span>Example cases are synthetic or illustrative and describe no real patient.</span></div>
   </div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dtitle">
-  <button class="btn btn-line x" id="dclose">Close</button>
-  <span class="label" id="dtag"></span>
-  <h2 id="dtitle" style="font-size:2rem"></h2>
-  <pre id="dbody"></pre>
-</aside>
-
 <script>
 (()=>{
+const PAGE='index';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -472,6 +405,7 @@ function animate(el,fn){
 (function tick(now){loops.forEach(f=>f(now/1000));requestAnimationFrame(tick)})(0);
 function fit(cv){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return[ctx,r.width,r.height]}
 
+const lightPipeline=()=>{};
 /* ---------- grain + dots parallax + progress ---------- */
 (()=>{const g=$('#grain');g.width=g.height=180;const x=g.getContext('2d'),im=x.createImageData(180,180);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);g.style.width='100%';g.style.height='100%';g.style.imageRendering='pixelated';g.style.backgroundImage=`url(${g.toDataURL()})`;g.width=g.height=1})();
 const dots=$('.dots'),prog=$('.progress');
@@ -519,215 +453,10 @@ if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting
 
 /* brand + footer wave */
 (()=>{const f=$('#footwave');if(RM)return;(function l(n){const t=n/1000;let d='M0 10';for(let x=0;x<=1200;x+=20)d+=` L${x} ${10+Math.sin(x*.012+t*1.4)*4+Math.sin(x*.03-t)*2}`;f.setAttribute('d',d);requestAnimationFrame(l)})(0)})();
-
-/* ---------- module visuals ---------- */
-const lit=new Set();
-// M1 MRI slice (illustration)
-(()=>{const cv=$('#v-m1');let tex=null,tw=0;
- function texture(w,h){const c=document.createElement('canvas'),d=2;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);const R=rng(42);
-  x.fillStyle='#050505';x.fillRect(0,0,w,h);const cx=w/2,cy=h/2,ry=h*.43,rx=Math.min(w*.32,ry*.82);
-  x.beginPath();x.ellipse(cx,cy,rx+5,ry+5,0,0,7);x.fillStyle='#2c2723';x.fill();
-  x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);const g=x.createRadialGradient(cx,cy,3,cx,cy,rx*1.15);g.addColorStop(0,'#75706a');g.addColorStop(.65,'#4d4843');g.addColorStop(1,'#26221f');x.fillStyle=g;x.fill();x.clip();
-  x.strokeStyle='rgba(8,8,8,.5)';x.lineWidth=1;for(let i=0;i<170;i++){const a=R()*6.283,q=.3+R()*.7,px=cx+Math.cos(a)*rx*q,py=cy+Math.sin(a)*ry*q;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+(R()-.5)*14,py+(R()-.5)*14,px+(R()-.5)*12,py+(R()-.5)*12);x.stroke()}
-  x.strokeStyle='rgba(8,8,8,.7)';x.lineWidth=1.4;x.beginPath();x.moveTo(cx,cy-ry);x.lineTo(cx,cy+ry);x.stroke();
-  x.fillStyle='#151210';[-1,1].forEach(s=>{x.beginPath();x.ellipse(cx+s*rx*.16,cy-ry*.05,rx*.09,ry*.24,s*.3,0,7);x.fill()});x.restore();return c}
- const blob=(x,cx,cy,r0,t,k)=>{x.beginPath();for(let i=0;i<=64;i++){const a=i/64*6.283,r=r0*(1+.16*Math.sin(3*a+1.3+t*k)+.08*Math.sin(5*a-t*k*1.3));const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()};
- animate(cv,t=>{const[x,w,h]=fit(cv);if(!tex||tw!==w){tex=texture(w,h);tw=w}x.drawImage(tex,0,0,w,h);
-  const cx=w/2+Math.min(w*.32,h*.35)*.38,cy=h*.42,on=lit.has('m1')&&current!=='halt';
-  blob(x,cx,cy,h*.16,t,.8);x.fillStyle=`rgba(167,139,113,${on?.28:.12})`;x.fill();
-  blob(x,cx,cy,h*.085,t,1.1);x.fillStyle='rgba(20,16,12,.85)';x.fill();x.setLineDash([4,3]);x.lineDashOffset=-t*24;x.strokeStyle=on?'#e8d5b7':'rgba(232,213,183,.4)';x.lineWidth=on?2:1.2;x.stroke();x.setLineDash([]);
-  const sy=(t*38)%(h+40)-20,lg=x.createLinearGradient(0,sy-14,0,sy+2);lg.addColorStop(0,'rgba(232,213,183,0)');lg.addColorStop(1,'rgba(232,213,183,.35)');x.fillStyle=lg;x.fillRect(0,sy-14,w,16);
-  x.fillStyle='rgba(201,184,160,.7)';x.font='9px "JetBrains Mono",monospace';x.fillText('AXIAL · ILLUSTRATION',8,h-8)});
-})();
-// M2 growth front
-(()=>{const cv=$('#v-m2');animate(cv,t=>{const[x,w,h]=fit(cv);x.clearRect(0,0,w,h);
-  x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke()}
-  const on=lit.has('m2')&&current!=='halt',ph=(t*.25)%1;
-  const curve=(c,wd)=>{x.beginPath();for(let px=0;px<=w;px+=3){const u=px/w,v=1/(1+Math.exp((u-c)/wd)),y=h-12-v*(h-30)+Math.sin(px*.08+t*3)*1.2*v;px?x.lineTo(px,y):x.moveTo(px,y)}};
-  curve(.32,.06);x.setLineDash([3,4]);x.strokeStyle='rgba(201,184,160,.45)';x.stroke();x.setLineDash([]);
-  const c2=.32+(on?.12+.06*Math.sin(ph*6.283):.12);curve(c2,.07);x.strokeStyle=on?'#e8d5b7':'rgba(232,213,183,.5)';x.lineWidth=2;x.stroke();
-  x.lineTo(w,h);x.lineTo(0,h);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(167,139,113,.3)');g.addColorStop(1,'rgba(167,139,113,0)');x.fillStyle=g;x.fill();
-  x.fillStyle='rgba(201,184,160,.7)';x.font='9px "JetBrains Mono",monospace';x.fillText('TUMOUR DENSITY · SCAN 1 - - · SCAN 2 —',8,12)})})();
-// M5 helix
-(()=>{const cv=$('#v-m5');animate(cv,t=>{const[x,w,h]=fit(cv);x.clearRect(0,0,w,h);const on=lit.has('m5')&&current==='ns',n=34;
-  for(let i=0;i<n;i++){const px=12+i*(w-24)/(n-1),a=i*.42+t*(on?1.6:.6),z1=Math.cos(a),z2=Math.cos(a+Math.PI),y1=h/2+Math.sin(a)*h*.3,y2=h/2+Math.sin(a+Math.PI)*h*.3;
-   x.strokeStyle=`rgba(201,184,160,${.12+.12*Math.abs(Math.sin(a))})`;x.lineWidth=1;x.beginPath();x.moveTo(px,y1);x.lineTo(px,y2);x.stroke();
-   [[y1,z1],[y2,z2]].forEach(([y,z])=>{x.beginPath();x.arc(px,y,1.5+1.6*(z+1)/2,0,7);x.fillStyle=`rgba(232,213,183,${(on?.35:.18)+.5*(z+1)/2})`;x.fill()})}
-  if(current!=='ns'){x.fillStyle='rgba(10,10,10,.6)';x.fillRect(0,0,w,h);x.fillStyle='#aaa39a';x.font='11px Inter,sans-serif';x.textAlign='center';x.fillText('No cfDNA sample for this case',w/2,h/2+4);x.textAlign='left'}})})();
-
-/* ---------- fill values + count-up ---------- */
-function get(path){const[a,b]=path.split('.');return CASES[current][a][b]}
-function setValues(count){
- $$('[data-k]').forEach(el=>{const v=get(el.dataset.k);const m=/^([+\-]?)(\d+(?:\.\d+)?)(%?)$/.exec(v);
-  if(count&&m&&!RM){const sign=m[1],tgt=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,suf=m[3],t0=performance.now();
-   (function step(n){const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,4);el.textContent=sign+(tgt*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)})(t0)}
-  else el.textContent=v});
- $$('[data-w]').forEach(el=>{const v=parseFloat(get(el.dataset.w));el.style.setProperty('--w',isNaN(v)?0:v)});
-}
-function resetBars(){$$('[data-w]').forEach(el=>el.style.setProperty('--w',0))}
-
-/* ---------- mini json in payload card ---------- */
-function renderMini(){$('#mini').textContent=JSON.stringify(payloadFor(current),null,1).split('\n').slice(0,9).join('\n')+'\n …'}
-
-/* ---------- pipeline wiring ---------- */
-const graph=$('#graph'),wires=$('#wires');
-const ORDER=['m1','m2','m3','m5','gate','payload'];
-const LINKS=[['m1','m2'],['m2','m3'],['m3','gate'],['m5','gate'],['gate','payload']];
-const NS='http://www.w3.org/2000/svg';
-const W2=LINKS.map(([a,b],i)=>{const base=document.createElementNS(NS,'path'),flow=document.createElementNS(NS,'path');
- base.setAttribute('fill','none');base.setAttribute('stroke','url(#wg)');base.setAttribute('stroke-width','2.5');base.style.transition='opacity .6s';
- flow.setAttribute('fill','none');flow.setAttribute('stroke','rgba(232,213,183,.55)');flow.setAttribute('stroke-width','1.2');flow.setAttribute('stroke-dasharray','5 15');
- const pk=[0,1,2].map(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r','4');c.setAttribute('fill','#fff6e6');c.setAttribute('filter','url(#glow)');return c});
- return{a,b,base,flow,pk,i}});
-wires.innerHTML='<defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#c9b8a0" stop-opacity=".9"/><stop offset="1" stop-color="#a78b71" stop-opacity=".35"/></linearGradient><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-W2.forEach(l=>{wires.append(l.base,l.flow,...l.pk)});
-function anchors(a,b){const g=graph.getBoundingClientRect(),A=$('#c-'+a).getBoundingClientRect(),B=$('#c-'+b).getBoundingClientRect();
- const ac={x:A.left+A.width/2-g.left,y:A.top+A.height/2-g.top},bc={x:B.left+B.width/2-g.left,y:B.top+B.height/2-g.top};
- const dx=bc.x-ac.x,dy=bc.y-ac.y;
- if(Math.abs(dx)>Math.abs(dy)*.8){const s=Math.sign(dx);return{h:1,sx:ac.x+s*A.width/2,sy:ac.y,ex:bc.x-s*B.width/2,ey:bc.y}}
- const s=Math.sign(dy)||1;return{h:0,sx:ac.x,sy:ac.y+s*A.height/2,ex:bc.x,ey:bc.y-s*B.height/2}}
-let geo=[];function measure(){geo=W2.map(l=>anchors(l.a,l.b))}
-measure();addEventListener('resize',measure);new ResizeObserver(measure).observe(graph);
-function linkOn(l){return lit.has(l.a)&&lit.has(l.b)&&!(current==='halt'&&l.b==='payload')&&!(current!=='ns'&&l.a==='m5')}
-animate(graph,t=>{W2.forEach((l,i)=>{const p=geo[i];if(!p)return;const wob=RM?0:Math.sin(t*1.7+i*1.3)*14,on=linkOn(l);
- let d;if(p.h){const mx=(p.sx+p.ex)/2;d=`M${p.sx} ${p.sy} C ${mx} ${p.sy+wob}, ${mx} ${p.ey-wob}, ${p.ex} ${p.ey}`}
- else{const my=(p.sy+p.ey)/2;d=`M${p.sx} ${p.sy} C ${p.sx+wob} ${my}, ${p.ex-wob} ${my}, ${p.ex} ${p.ey}`}
- l.base.setAttribute('d',d);l.flow.setAttribute('d',d);l.base.style.opacity=on?1:.22;l.flow.style.opacity=on?1:0;
- l.flow.setAttribute('stroke-dashoffset',String(-t*40));
- const len=l.base.getTotalLength();l.pk.forEach((c,k)=>{if(!on||RM){c.style.opacity=0;return}const u=((t*.45+k/3+i*.17)%1);const pt=l.base.getPointAtLength(u*len);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=Math.sin(u*Math.PI)})})});
-
-/* scroll-driven lighting */
-const counted=new Set();
-function lightPipeline(){const r=$('#pipeline').getBoundingClientRect();let n;
- if(RM)n=ORDER.length;else{const p=(innerHeight*.78-r.top)/(r.height*.75);n=Math.max(0,Math.min(ORDER.length,Math.floor(p*(ORDER.length+1))))}
- ORDER.forEach((m,i)=>{let on=i<n;if(current==='halt'&&m==='payload')on=false;if(current!=='ns'&&m==='m5')on=false;
-  const el=$('#c-'+m);el.classList.toggle('lit',on);el.classList.toggle('halt',current==='halt'&&(m==='gate'||m==='payload')&&i<n);
-  if(on){lit.add(m);if(!counted.has(m)){counted.add(m);countCard(m)}}else lit.delete(m)})}
-function countCard(m){const card=$('#c-'+m);$$('[data-k]',card).forEach(el=>{const v=get(el.dataset.k),mm=/^([+\-]?)(\d+(?:\.\d+)?)(%?)$/.exec(v);if(!mm||RM)return;const sign=mm[1],tgt=parseFloat(mm[2]),dec=(mm[2].split('.')[1]||'').length,suf=mm[3],t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-k,4);el.textContent=sign+(tgt*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(s)})(t0)});
- $$('[data-w]',card).forEach(el=>{el.style.setProperty('--w',0);requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=parseFloat(get(el.dataset.w));el.style.setProperty('--w',isNaN(v)?0:v)}))})}
-
-/* ---------- drawer ---------- */
-const TITLES={m1:'M1 Segmentation',m2:'M2 Growth model',m3:'M3 Classifier',m5:'M5 cfDNA',gate:'Routing gate',payload:'Payload JSON'};
-const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
-function openDrawer(m){lastFocus=document.activeElement;const p=payloadFor(current);
- const body=m==='payload'?p:m==='gate'?(current==='ns'?{consensus:p.consensus}:{routing:p.routing,reason:CASES[current].gate.text}):(p[m]===undefined?CASES[current][m]:p[m]);
- $('#dtitle').textContent=TITLES[m];$('#dtag').textContent=CASES[current].id+' · saved output';$('#dbody').innerHTML=highlight(JSON.stringify(body,null,2)).map(t=>t.html).join('');
- drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');$('#dclose').focus()}
-function closeDrawer(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');lastFocus&&lastFocus.focus()}
-$$('.card').forEach(c=>c.addEventListener('click',()=>openDrawer(c.dataset.mod)));
-$('#dclose').onclick=closeDrawer;scrim.onclick=closeDrawer;addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
-
-/* ---------- JSON highlight + typing ---------- */
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function highlight(src){const out=[],re=/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:e[+\-]?\d+)?|[{}\[\],]/g;let last=0,m;
- while((m=re.exec(src))){if(m.index>last)out.push({text:src.slice(last,m.index),cls:''});
-  if(m[1]){if(m[2]){out.push({text:m[1],cls:'k'});out.push({text:m[2],cls:'p'})}else out.push({text:m[1],cls:'s'})}
-  else if(m[3])out.push({text:m[0],cls:'b'});else if(/[{}\[\],]/.test(m[0]))out.push({text:m[0],cls:'p'});else out.push({text:m[0],cls:'n'});last=re.lastIndex}
- if(last<src.length)out.push({text:src.slice(last),cls:''});
- return out.map(t=>({...t,html:t.cls?`<span class="${t.cls}">${esc(t.text)}</span>`:esc(t.text)}))}
-
-
-/* ---------- agent orb ---------- */
-const orbState={speed:.25,heat:0,halt:false};
-(()=>{const cv=$('#orb'),N=520,P=[];const ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*ga;P.push([Math.cos(a)*r,y,Math.sin(a)*r])}
- let rot=0;animate(cv,t=>{const[x,w,h]=fit(cv);x.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w,h)*.33*(1+.03*Math.sin(t*2)+orbState.heat*.05);
-  rot+=RM?0:orbState.speed*.016;orbState.heat*=.985;
-  const col=orbState.halt?'251,191,36':'232,213,183';
-  const g=x.createRadialGradient(cx,cy,0,cx,cy,R*1.9);g.addColorStop(0,`rgba(${col},${.16+orbState.heat*.25})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,w,h);
-  const ca=Math.cos(rot),sa=Math.sin(rot),cb=Math.cos(.4),sb=Math.sin(.4);x.globalCompositeOperation='lighter';
-  for(const[px,py,pz]of P){let X=px*ca-pz*sa,Z=px*sa+pz*ca,Y=py*cb-Z*sb;Z=py*sb+Z*cb;const k=(Z+1)/2,wob=1+.04*Math.sin(t*3+py*6);x.beginPath();x.arc(cx+X*R*wob,cy+Y*R*wob,.5+k*1.6,0,7);x.fillStyle=`rgba(${col},${.08+k*.6})`;x.fill()}
-  for(let j=0;j<3;j++){x.beginPath();x.ellipse(cx,cy,R*1.25,R*(.25+j*.12),rot*(j%2?-1:1)+j,0,7);x.strokeStyle=`rgba(${col},${.12+orbState.heat*.2})`;x.lineWidth=1;x.stroke()}
-  x.globalCompositeOperation='source-over'})})();
-/* orbit links */
-const orbit=$('#orbit'),links2=$('#links2'),SATS=['pm','ct','ep','rag'];
-links2.innerHTML='<defs><filter id="glow2" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-const OL=SATS.map(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke','rgba(201,184,160,.35)');p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-dasharray','4 10');const c=document.createElementNS(NS,'circle');c.setAttribute('r','4');c.setAttribute('fill','#fff6e6');c.setAttribute('filter','url(#glow2)');c.style.opacity=0;links2.append(p,c);return{s,p,c,fire:0}});
-animate(orbit,t=>{const o=orbit.getBoundingClientRect(),b=$('#orb').getBoundingClientRect(),cx=b.left+b.width/2-o.left,cy=b.top+b.height/2-o.top;
- OL.forEach((l,i)=>{const r=$('#s-'+l.s).getBoundingClientRect(),sx=r.left+r.width/2-o.left,sy=r.top+r.height/2-o.top,wob=RM?0:Math.sin(t*1.5+i)*18;
-  const d=`M${cx} ${cy} C ${(cx+sx)/2+wob} ${cy}, ${(cx+sx)/2-wob} ${sy}, ${sx} ${sy}`;l.p.setAttribute('d',d);l.p.setAttribute('stroke-dashoffset',String(-t*30));
-  const on=l.fire>performance.now();l.p.setAttribute('stroke',on?'rgba(232,213,183,.9)':'rgba(201,184,160,.3)');
-  if(on&&!RM){const len=l.p.getTotalLength(),u=1-((t*1.2)%1),pt=l.p.getPointAtLength(u*len);l.c.setAttribute('cx',pt.x);l.c.setAttribute('cy',pt.y);l.c.style.opacity=1}else l.c.style.opacity=0})});
-
-/* ---------- NeuroBio: live run, recorded fallback ---------- */
-const DEPLOYED_AGENT_URL='https://neurobio-agent.onrender.com';/* the Render URL, e.g. https://neurobio-agent.onrender.com ; empty = recorded runs only */
-const AGENT_URL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:8000':DEPLOYED_AGENT_URL;
-const CASE_KEY={ns:'ns-00421',gbm:'gbm-001',halt:'halt-example'};
-const TOOL_SAT={search_pubmed:'pm',search_clinical_trials:'ct',search_europe_pmc:'ep',search_review_library:'rag'};
-const TOOL_LABEL={search_pubmed:'PubMed',search_clinical_trials:'ClinicalTrials.gov',search_europe_pmc:'Europe PMC',search_review_library:'Review library'};
-const traceEl=$('#trace'),stepsEl=$$('#steps span'),noteEl=$('#agentnote'),recCache={};
-const HALT_EVENTS=[{type:'start',case:'HALT-EXAMPLE',model:'none',max_tool_rounds:0},{type:'halted',reason:'M3 escalated and no cfDNA result is available. The safety gate stops the agent and asks for human review.'}];
-function setNote(kind,text){noteEl.className='preview-note '+kind;noteEl.innerHTML='<i></i><span>'+esc(text)+'</span>'}
-function stepTo(n){stepsEl.forEach((s,i)=>s.classList.toggle('done',i<=n))}
-const para=t=>esc(t).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
-function href(id){let m;if((m=/^PMID:(\d+)$/.exec(id)))return'https://pubmed.ncbi.nlm.nih.gov/'+m[1]+'/';if(/^NCT\d{8}$/.test(id))return'https://clinicaltrials.gov/study/'+id;
- if(/^PMC\d+$/.test(id))return'https://europepmc.org/article/PMC/'+id;if((m=/^DOI:(.+)$/i.exec(id)))return'https://doi.org/'+m[1];return''}
-function cite(c,i,miss){const h=href(c.id),cls='cite'+(miss?' miss':''),st=`style="animation-delay:${i*90}ms"`,ti=c.title?` title="${esc(c.title)}"`:'';
- return h&&!miss?`<a class="${cls}" ${st}${ti} href="${h}" target="_blank" rel="noopener">${esc(c.id)}</a>`:`<span class="${cls}" ${st}${ti}>${esc(c.id)}${miss?' · not retrieved':''}</span>`}
-function add(html){traceEl.insertAdjacentHTML('beforeend',html);traceEl.scrollTop=traceEl.scrollHeight;return traceEl.lastElementChild}
-function fire(tool){const k=TOOL_SAT[tool];if(!k)return;const sat=$('#s-'+k),l=OL.find(o=>o.s===k);sat.classList.add('fire');l.fire=performance.now()+1600;orbState.heat=1;setTimeout(()=>sat.classList.remove('fire'),1600)}
-function render(ev,ctx){
- if(ev.type==='start'){add(`<div class="ev"><span class="label">Read payload · ${esc(ev.case)}</span><p>${ev.max_tool_rounds?`Up to ${ev.max_tool_rounds} search rounds. It writes a hypothesis first, then searches.`:'Checking the routing gate.'}</p></div>`);stepTo(0)}
- else if(ev.type==='thought'){const t=ev.text.trim(),m=/INITIAL HYPOTHESIS\s*:\s*/i.exec(t),first=!ctx.hyp;ctx.hyp=true;
-  add(`<div class="ev"><span class="label">${first?'Hypothesis, stated before searching':'Reasoning · round '+ev.round}</span>${para(m?t.slice(m.index+m[0].length):t)}</div>`);stepTo(1)}
- else if(ev.type==='tool_call'){fire(ev.tool);ctx.pending.push(add(`<div class="ev"><span class="label">${esc(TOOL_LABEL[ev.tool]||ev.tool)} · query · round ${ev.round}</span><div class="q">${esc(ev.query)}</div><div class="cites"><span class="cite wait">searching…</span></div></div>`));stepTo(1+Math.min(ev.round,4))}
- else if(ev.type==='tool_result'){const el=ctx.pending.shift();const box=el?$('.cites',el):$('.cites',add('<div class="ev"><div class="cites"></div></div>'));
-  box.innerHTML=ev.items.length?ev.items.map((c,i)=>cite(c,i)).join(''):'<span class="cite">no results</span>'}
- else if(ev.type==='final'){stepTo(6);
-  if(!ev.structured){add(`<div class="ev"><span class="label">Conclusion</span>${para(ev.text)}</div>`);return}
-  add(`<div class="ev"><span class="label">Conclusion</span><div class="verdict">${esc(ev.hypothesis)}</div>`+
-   (ev.confidence?`<p class="meta"><b>Confidence</b>${esc(ev.confidence)}</p>`:'')+(ev.alternative?`<p class="meta"><b>Ruled out</b>${esc(ev.alternative)}</p>`:'')+
-   ev.claims.map((c,i)=>`<div class="claim"><span class="mark ${c.grounded?'ok':'no'}" style="animation-delay:${300+i*300}ms">${c.grounded?'✓ grounded':'✗ not grounded'}</span><span>${esc(c.text)}<span class="cites">${c.citations.map((x,j)=>cite(x,j,!x.retrieved)).join('')||'<span class="cite miss">no citation</span>'}</span></span></div>`).join('')+
-   `<p class="check">Citation check: ${ev.cited_and_retrieved} of ${ev.cited} cited IDs were retrieved in this run (${ev.retrieved_total} retrieved in total).</p></div>`)}
- else if(ev.type==='halted'){orbState.halt=true;stepTo(-1);add(`<div class="halted">${esc(ev.reason)} The agent never ran, so no model calls were made. Halts count as deferrals in the evaluation.</div>`)}
- else if(ev.type==='stats'){if(ev.llm_calls)add(`<p class="runstats">${ev.tool_rounds} tool rounds · ${ev.llm_calls} model calls · ${(ev.latency_ms/1000).toFixed(1)} s${ev.models&&ev.models.length?' · '+esc(ev.models.join(', ')):''}</p>`)}
- else if(ev.type==='error'){add(`<div class="halted">${esc(ev.message)}</div>`)}}
-async function loadRecorded(key){if(key in recCache)return recCache[key];
- try{const r=await fetch('recorded/'+key+'.json');recCache[key]=r.ok?await r.json():null}catch(e){recCache[key]=null}return recCache[key]}
-function resetTrace(){traceEl.innerHTML='';stepTo(-1);orbState.halt=false}
-async function showRecorded(key,id,animated,reason){
- let rec=await loadRecorded(key);if(id!==runId)return;
- if(!rec&&key==='halt-example')rec={events:HALT_EVENTS,recorded_at:''};
- resetTrace();
- if(!rec){setNote('warn',reason||'The live agent is not connected yet.');add(`<div class="ev"><span class="label">No recording yet</span><p>There is no saved run for this case yet.</p></div>`);return}
- const when=rec.recorded_at?rec.recorded_at.slice(0,10):'';
- setNote('warn',key==='halt-example'?'Unclear case: handed to a human, no search run.':`Saved run${when?' · '+when:''}. ${reason||''}`.trim());
- const ctx={pending:[]};if(animated){orbState.speed=1.4;orbState.heat=1}
- for(const ev of rec.events){if(id!==runId)return;if(animated&&!RM)await wait(ev.type==='tool_result'?900:ev.type==='tool_call'?600:ev.type==='final'?500:800);render(ev,ctx)}
- orbState.speed=.25}
-async function readSSE(body,onEv,stale){const rd=body.getReader(),dec=new TextDecoder();let buf='';
- for(;;){const{value,done}=await rd.read();if(done||stale()){try{rd.cancel()}catch(e){}break}buf+=dec.decode(value,{stream:true});let i;
-  while((i=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);for(const ln of chunk.split('\n'))if(ln.startsWith('data: ')){try{onEv(JSON.parse(ln.slice(6)))}catch(e){}}}}}
-let runId=0;const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
-async function runTrace(){const id=++runId,key=CASE_KEY[current];
- if(!AGENT_URL){await showRecorded(key,id,true,'The live agent is not connected yet.');return}
- resetTrace();orbState.speed=1.4;orbState.heat=1;
- setNote('live','Starting… takes 1–2 minutes.');add('<div class="ev"><span class="label">Sending payload</span><p>Waiting…</p></div>');
- const wake=setTimeout(()=>{if(id===runId)setNote('live','Waking the server…')},5000);
- let reason='',got=false,fin=false;
- try{const r=await fetch(AGENT_URL.replace(/\/$/,'')+'/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case:key})});
-  if(r.ok&&r.body){const ctx={pending:[]};
-   await readSSE(r.body,ev=>{if(id!==runId)return;if(!got){got=true;clearTimeout(wake);resetTrace();setNote('live','Live run.')}if(ev.type==='final'||ev.type==='halted')fin=true;if(ev.type!=='done')render(ev,ctx)},()=>id!==runId)}
-  else{const j=await r.json().catch(()=>({}));reason=(j.message||'Live run unavailable.')+' Showing a saved run.'}}
- catch(e){reason='Live run unavailable. Showing a saved run.'}
- if(got&&!fin){got=false;reason='Live run unavailable. Showing a saved run.'}
- clearTimeout(wake);orbState.speed=.25;
- if(!got&&id===runId)await showRecorded(key,id,true,reason)}
-function renderTraceStatic(){const id=++runId;showRecorded(CASE_KEY[current],id,false,AGENT_URL?'Press Run for a live one.':'')}
-$('#run').onclick=runTrace;
-$$('[data-run]').forEach(a=>a.addEventListener('click',()=>setTimeout(runTrace,700)));
-
-/* ---------- case switching + tilt ---------- */
-function setCase(k){current=k;counted.clear();
- $$('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===k)));
- setValues(false);resetBars();lit.clear();lightPipeline();renderMini();renderTraceStatic();orbState.heat=1}
-$$('[data-case]').forEach(b=>b.addEventListener('click',()=>{setCase(b.dataset.case);if(b.classList.contains('case'))$('#pipeline').scrollIntoView({behavior:RM?'auto':'smooth'})}));
-if(!RM)$$('.case').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(u-.5)*16}deg) rotateX(${(.5-v)*12}deg) translateZ(0)`;c.style.setProperty('--mx',u*100+'%');c.style.setProperty('--my',v*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
-$$('.mcard').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
-
-/* init */
-setValues(false);renderMini();renderTraceStatic();onScroll();
+/* ---------- page tail ---------- */
+$$('.links a[data-page]').forEach(a=>a.dataset.page===PAGE&&a.setAttribute('aria-current','page'));
+onScroll();
 })();
 </script>
-
 </body>
 </html>
