@@ -45,20 +45,61 @@
   </div>
 </section>
 
-<section class="sec" id="built">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="label">What's being built</span>
-      <h2>Imaging models, then an <span class="gold">agent</span>.</h2>
-      <p class="lede">Imaging models measure the tumour and how it is changing. The agent turns that into a cited answer, or hands the case to a human.</p>
-    </div>
-    <div class="tiles">
-      <a href="pipeline.html#m1"><span class="tag t-model"><i></i>Trained</span><h3>M1 Segmentation</h3><p>Outlines the tumour in 3D MRI.</p></a>
-      <a href="pipeline.html#m2"><span class="tag t-ex"><i></i>In research</span><h3>M2 Growth model</h3><p>Estimates how fast it spreads and grows.</p></a>
-      <a href="pipeline.html#m3"><span class="tag t-ex"><i></i>In research</span><h3>M3 Classifier</h3><p>Calls true progression, with a confidence band.</p></a>
-      <a href="pipeline.html#gate"><span class="tag t-ex"><i></i>Rules</span><h3>Routing gate</h3><p>Sends unclear cases to a human.</p></a>
-      <a href="pipeline.html#m5"><span class="tag t-ex"><i></i>Synthetic only</span><h3>M5 cfDNA</h3><p>Reads tumour DNA in blood.</p></a>
-      <a href="agent.html"><span class="tag t-live"><i></i>Live</span><h3>NeuroBio agent</h3><p>Searches the literature and checks every citation.</p></a>
+<section id="story" aria-label="How a case moves through NeuroSight">
+  <div class="st-pin">
+    <canvas id="story-cv" aria-hidden="true"></canvas>
+    <div class="wrap st-in">
+      <ol class="st-nav" aria-hidden="true"><li>Scan</li><li>Segment</li><li>Growth</li><li>Classify</li><li>cfDNA</li><li>Gate</li><li>Case file</li><li>Agent</li></ol>
+      <div class="st-caps">
+      <div class="st-cap" data-stage="0">
+        <span class="label">01 · The input</span> <span class="tag t-ex"><i></i>Example case · synthetic</span>
+        <h2>Two MRI scans, 56 days apart.</h2>
+        <p>A follow-up scan shows a bright region that has changed. Is the tumour growing, or is the treatment working?</p>
+        <dl class="kv"><dt>Case</dt><dd>NS-00421</dd><dt>Scans</dt><dd>2, 56 days apart</dd></dl>
+      </div>
+      <div class="st-cap" data-stage="1">
+        <span class="label">02 · M1 Segmentation</span> <span class="tag t-model"><i></i>Trained model</span>
+        <h2>Outline the tumour.</h2>
+        <p>A 3D U-Net labels every voxel: dead core, active rim, swelling around it. Validation Dice 0.885 on BraTS 2024 (four-class mean, background included).</p>
+        <dl class="kv"><dt>Enhancing</dt><dd>12.4 cc</dd><dt>Edema</dt><dd>34.7 cc</dd><dt>Necrotic</dt><dd>3.1 cc</dd><dt>Confidence</dt><dd>0.91</dd></dl><a class="st-more" href="pipeline.html#m1">M1 in detail →</a>
+      </div>
+      <div class="st-cap" data-stage="2">
+        <span class="label">03 · M2 Growth model</span> <span class="tag t-ex"><i></i>In research</span>
+        <h2>Measure how it is changing.</h2>
+        <p>A physics-informed network fits a growth equation to both scans: how fast the tumour spreads, and how fast it multiplies.</p>
+        <dl class="kv"><dt>Spread μ_D</dt><dd>1.08 · +0.07</dd><dt>Growth μ_R</dt><dd>1.19 · +0.38</dd><dt>γ</dt><dd>1.10 · +0.30</dd><dt>Fit</dt><dd>converged</dd></dl><a class="st-more" href="pipeline.html#m2">M2 in detail →</a>
+      </div>
+      <div class="st-cap" data-stage="3">
+        <span class="label">04 · M3 Classifier</span> <span class="tag t-ex"><i></i>In research</span>
+        <h2>Make a call, with a confidence.</h2>
+        <p>From the changes M2 measured, it calls true progression, treatment working or treatment failing. The band says how much to trust it.</p>
+        <dl class="kv"><dt>True progression</dt><dd>0.67</dd><dt>Band</dt><dd>MID → TENTATIVE</dd></dl><a class="st-more" href="pipeline.html#m3">M3 in detail →</a>
+      </div>
+      <div class="st-cap" data-stage="4">
+        <span class="label">05 · M5 cfDNA</span> <span class="tag t-ex"><i></i>Synthetic data only</span>
+        <h2>Check the blood.</h2>
+        <p>Tumour DNA circulates in the blood. Its methylation pattern says what kind of tumour it is, without a biopsy.</p>
+        <dl class="kv"><dt>GBM detected</dt><dd>0.88</dd><dt>Subtype</dt><dd>IDH-wildtype</dd><dt>Neuronal fraction</dt><dd>61%</dd></dl><a class="st-more" href="pipeline.html#m5">M5 in detail →</a>
+      </div>
+      <div class="st-cap" data-stage="5">
+        <span class="label">06 · Routing gate</span> <span class="tag t-ex"><i></i>Rules</span>
+        <h2>Decide who looks next.</h2>
+        <p>Imaging and blood don't fully agree here, so the agent runs with both. A case the classifier can't call, with no blood test, stops here for a human.</p>
+        <dl class="kv"><dt>Consensus</dt><dd>contradiction</dd><dt>Next</dt><dd>NeuroBio agent</dd></dl><a class="st-more" href="pipeline.html#gate">The gate in detail →</a>
+      </div>
+      <div class="st-cap" data-stage="6">
+        <span class="label">07 · The case file</span> <span class="tag t-ex"><i></i>Saved output</span>
+        <h2>One document goes forward.</h2>
+        <p>Every measurement and the routing decision travel as one JSON file. Nothing else reaches the agent.</p>
+        <dl class="kv"><dt>Sections</dt><dd>m1 · m2 · m3 · m5 · consensus</dd></dl><a class="st-more" href="pipeline.html#payload">See the file →</a>
+      </div>
+      <div class="st-cap" data-stage="7">
+        <span class="label">08 · NeuroBio agent</span> <span class="tag t-live"><i></i>Live</span>
+        <h2>Search, answer, check every citation.</h2>
+        <p>The agent writes a hypothesis, searches four sources live, and answers. Code then checks that each citation came from this run's own searches.</p>
+        <dl class="kv"><dt>Search rounds</dt><dd>3</dd><dt>Sources retrieved</dt><dd>27</dd><dt>Citations backed</dt><dd>10 of 10</dd></dl><a class="st-more" href="agent.html">Run it yourself →</a>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -174,5 +215,6 @@ onScroll();
 })();
 </script>
 <script src="brain.js"></script>
+<script src="story.js"></script>
 </body>
 </html>

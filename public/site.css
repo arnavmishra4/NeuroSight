@@ -265,3 +265,29 @@ a.cite{text-decoration:none;transition:border-color .3s,color .3s}a.cite:hover{b
 .cta-band{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:34px;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
 .cta-band h3{color:var(--fg);font-size:1.8rem;margin:0}
 @media (max-width:900px){.tiles,.cols,.flow{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* overview story: pinned canvas, one caption per stage */
+#story{position:relative;z-index:2;height:900vh}
+.st-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#story-cv{position:absolute;inset:0;width:100%;height:100%}
+.st-in{position:relative;height:100%;display:grid;grid-template-columns:150px minmax(0,440px);gap:40px;align-items:center;pointer-events:none}
+.st-in a{pointer-events:auto}
+.st-nav{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:600 11px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#4a4a4a}
+.st-nav li{transition:color .4s}.st-nav li.on{color:var(--amber)}
+.st-caps{position:relative;min-height:380px}
+.st-cap{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(24px);transition:opacity .5s var(--out),transform .6s var(--out);visibility:hidden}
+.st-cap.on{opacity:1;transform:none;visibility:visible}
+.st-cap .tag{margin-left:10px;vertical-align:middle}
+.st-cap h2{font-size:clamp(2rem,4.2vw,3.6rem);margin:18px 0 16px}
+.st-cap p{color:var(--fg-2);font-size:1.06rem;margin:0 0 22px;max-width:40ch}
+.st-cap .kv{max-width:340px;font-size:13px}
+.st-more{display:inline-block;margin-top:22px;font:600 12px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-l);text-decoration:none}
+.st-more:hover{color:#fff}
+@media (max-width:759px){
+  .st-in{grid-template-columns:minmax(0,1fr);align-items:end;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .st-nav{display:none}
+  .st-caps{min-height:300px}
+  .st-cap{inset:auto 0 0;padding-top:30px;background:linear-gradient(transparent,#000 22%)}
+  .st-cap h2{font-size:2rem;margin:12px 0 10px}.st-cap p{font-size:.98rem;margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.st-cap{transition:none}}
