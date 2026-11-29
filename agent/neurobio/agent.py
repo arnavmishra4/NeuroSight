@@ -15,7 +15,7 @@ from .tools import Registry, make_tools
 
 MODEL = os.getenv("NEUROBIO_MODEL", "gemini-3.5-flash")
 # Tried in order when the primary model is overloaded (Google returns 503 under high demand).
-FALLBACK_MODELS = [m.strip() for m in os.getenv("NEUROBIO_FALLBACK_MODELS", "gemini-2.5-flash,gemini-flash-latest").split(",") if m.strip()]
+FALLBACK_MODELS = [m.strip() for m in os.getenv("NEUROBIO_FALLBACK_MODELS", "gemini-3.8-flash,gemini-flash-latest").split(",") if m.strip()]
 MAX_TOOL_ROUNDS = int(os.getenv("MAX_TOOL_ROUNDS", "3"))
 SEARCH_NUDGE = ("Now call the search tools to find evidence for and against your initial hypothesis. "
                 "Do not write the final answer yet.")
@@ -54,8 +54,8 @@ def _bind(tools, **kw):
             return llm.bind_tools(tools, **kw)
         except Exception:
             return llm.bind_tools(tools)
-    # Primary gets one quick try so an overloaded model hands over in under a minute.
-    return one(MODEL, retries=0, timeout=40).with_fallbacks([one(m) for m in FALLBACK_MODELS])
+    # Primary gets one retry; Google's 503 'high demand' spikes are often gone on the second try.
+    return one(MODEL, retries=1, timeout=40).with_fallbacks([one(m) for m in FALLBACK_MODELS])
 
 
 def model_of(msg) -> str:
