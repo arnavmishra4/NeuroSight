@@ -6,6 +6,7 @@ Only the saved cases on this server can be run, so the endpoint cannot be used a
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 import time
@@ -34,6 +35,7 @@ DAILY_CAP = int(os.getenv("DAILY_CAP", "50"))
 PER_IP_LIMIT = int(os.getenv("PER_IP_LIMIT", "3"))
 PER_IP_WINDOW_S = int(os.getenv("PER_IP_WINDOW_S", "600"))
 MAX_CONCURRENT = int(os.getenv("MAX_CONCURRENT", "2"))
+log = logging.getLogger("uvicorn.error")
 ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
 
 app = FastAPI(title="NeuroBio agent", docs_url=None, redoc_url=None)
@@ -124,6 +126,7 @@ def run(body: RunRequest, request: Request):
             for ev in run_case(case):
                 yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
         except Exception as e:
+            log.exception("Run failed for case %s", body.case)  # full reason goes to the server log only
             yield f"data: {json.dumps({'type': 'error', 'message': f'Agent run failed ({type(e).__name__}).'})}\n\n"
         finally:
             if needs_llm:
