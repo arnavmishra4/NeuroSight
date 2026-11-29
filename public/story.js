@@ -48,21 +48,25 @@ function proj(v, ay, ax) {
   const y2 = y * cx - z * sx; z = y * sx + z * cx; y = y2;
   const k = 2.6 / (2.6 - z); return [x * k, -y * k, (z + 1) / 2];
 }
-const FACE = -1.2, TILT = 0.12, TP = proj([T[0] - 0.04, T[1], T[2]], FACE, TILT);
-const ZOOM = 4.2;                                      // tumour close-up
+const TC3 = [T[0] - 0.04, T[1], T[2]], FACE = -1.2, TILT = 0.12, TP = proj(TC3, FACE, TILT);
+// brain position/size and where the lifted-out tumour floats, in drawing units
+const lay = () => WIDE ? { s: 0.98, bx: 0.12, tx: 0.86, ty: -0.4, k: 2.2 } : { s: 1.0, bx: -0.3, tx: 0.6, ty: -0.52, k: 2.3 };
 const segCol = r => r < 0.039 ? C.m : r < 0.089 ? C.a : C.t;   // areas ~ 3.1 : 12.4 : 34.7 cc
 const halo = (p, t) => { const ang = p.a * 6.28 + t * 0.025, r = 1.22 + p.b * 0.25; return [Math.cos(ang) * r * 1.15, Math.sin(ang) * r * 0.82, C.v, 0.07, 0.7]; };
 
 const STAGES = [
   // 0 intro: the whole brain, swaying around a side view
   (p, t) => { const [x, y, d] = proj(p.s, -1.25 + (RM ? 0 : 0.45 * Math.sin(t * 0.15)), 0.22); return [x * 1.45 + (WIDE ? 0.3 : 0.05), y * 1.45, p.col, 0.2 + 0.65 * d, 0.85]; },
-  // 1 the scan: zoom into the tumour; its particles gather into the bright region
-  (p) => { const v = p.tum ? p.k : p.s, [x, y, d] = proj(v, FACE, TILT);
-    return [(x - TP[0]) * ZOOM, (y - TP[1]) * ZOOM, p.tum ? C.w : p.col, p.tum ? 0.75 - p.r * 2 : 0.08 + 0.2 * d, p.tum ? 0.8 : 1.1]; },
-  // 2 M1: a flat slice through the tumour, labelled as necrotic core, enhancing rim and edema
-  (p) => { if (p.tum) { const ang = p.b * 6.28, r = 0.16 * Math.sqrt(p.a);   // even over the slice's area
-      return [Math.cos(ang) * r * ZOOM, Math.sin(ang) * r * ZOOM, segCol(r), 0.95, 0.85]; }
-    const [x, y, d] = proj(p.s, FACE, TILT); return [(x - TP[0]) * ZOOM, (y - TP[1]) * ZOOM, p.col, 0.04 + 0.08 * d, 1.1]; },
+  // 1 the scan: the brain stays; the tumour is lifted out of it, enlarged, beside it
+  (p, t) => { const L = lay();
+    if (p.tum) { const [x, y] = proj([p.k[0] - TC3[0], p.k[1] - TC3[1], p.k[2] - TC3[2]], FACE + (RM ? 0 : 0.35 * Math.sin(t * 0.2)), TILT); // turns on its own centre
+      return [x * L.k + L.tx, y * L.k + L.ty, C.w, 0.85 - p.r * 2.5, 0.8]; }
+    const [x, y, d] = proj(p.s, FACE, TILT); return [x * L.s + L.bx, y * L.s, p.col, 0.2 + 0.5 * d, 0.85]; },
+  // 2 M1: the lifted-out tumour as a flat slice: necrotic core, enhancing rim, edema
+  (p) => { const L = lay();
+    if (p.tum) { const ang = p.b * 6.28, r = 0.16 * Math.sqrt(p.a);   // even over the slice's area
+      return [Math.cos(ang) * r * L.k + L.tx, Math.sin(ang) * r * L.k + L.ty, segCol(r), 0.95, 0.85]; }
+    const [x, y, d] = proj(p.s, FACE, TILT); return [x * L.s + L.bx, y * L.s, p.col, 0.1 + 0.22 * d, 0.85]; },
   // 2 M2: tumour density against distance from the centre, scan 1 (violet) vs scan 2 (amber)
   (p, t) => {
     if (!p.tum) return halo(p, t);
@@ -114,11 +118,13 @@ function labels(k, ctx, X, Y, S) {
   const tag = (x, y, txt, col) => {             // keep every label inside the canvas
     ctx.fillStyle = col || '#bdbdbd'; const w = ctx.measureText(txt).width, al = ctx.textAlign === 'center' ? w / 2 : 0;
     ctx.fillText(txt, Math.max(8 + al, Math.min(W - 8 - w + al, X(x))), Y(y)); };
-  if (k === 1) { tag(0.55, -0.62, 'bright region on the follow-up scan', '#ffffff'); }
-  if (k === 2) {
-    ctx.strokeStyle = '#ffffff33'; ctx.lineWidth = 1;
-    [['necrotic core · 3.1 cc', C.m, 0.1, -0.8], ['enhancing tumour · 12.4 cc', C.a, 0.3, -0.62], ['edema · 34.7 cc', C.t, 0.52, -0.44]].forEach(([s, col, r, ly]) => {
-      ctx.beginPath(); ctx.moveTo(X(r * 0.7), Y(-r * 0.7)); ctx.lineTo(X(0.85), Y(ly)); ctx.stroke(); tag(0.88, ly + 0.02, s, col); });
+  if (k === 1 || k === 2) {                         // where the tumour sits in the brain -> the lifted-out copy
+    const L = lay(), ox = TP[0] * L.s + L.bx, oy = TP[1] * L.s, rr = 0.16 * L.k;
+    ctx.strokeStyle = C.a; ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
+    ctx.beginPath(); ctx.arc(X(ox), Y(oy), 0.07 * S, 0, 7); ctx.moveTo(X(ox) + 0.07 * S * 0.7, Y(oy) - 0.07 * S * 0.7);
+    ctx.lineTo(X(L.tx - rr * 0.72), Y(L.ty + rr * 0.72)); ctx.stroke(); ctx.setLineDash([]);
+    if (k === 1) tag(L.tx - rr, L.ty - rr - 0.1, 'bright region on the follow-up scan', '#ffffff');
+    else [['necrotic core · 3.1 cc', C.m], ['enhancing tumour · 12.4 cc', C.a], ['edema · 34.7 cc', C.t]].forEach(([s, col], i) => tag(L.tx - rr, L.ty + rr + 0.18 + i * 0.13, s, col));
   }
   if (k === 3) { tag(-0.85, -0.62, 'tumour density', '#9a9a9a'); tag(0.45, 0.72, 'distance from the centre →', '#9a9a9a'); tag(-0.2, 0.05, 'scan 1', C.v); tag(0.35, -0.05, 'scan 2, 56 days later', C.a); }
   if (k === 4) { [['true progression 0.67', C.a], ['treatment working 0.21', C.v], ['treatment failing 0.12', C.t]].forEach(([s, col], i) => tag(-0.75, -0.48 + i * 0.42, s, col)); }
