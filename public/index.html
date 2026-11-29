@@ -35,22 +35,18 @@
 </header>
 
 <main id="top">
-<section class="hero" id="hero" data-focus="tumour">
-  <canvas id="fil" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <span class="livepill"><i></i><b>LIVE</b> AI research agent</span>
-    <h1 class="split" aria-label="From an MRI scan to a checked answer.">From an MRI scan to a <span class="gold">checked</span> answer.</h1>
-    <p class="lede">Imaging models read the scans. An AI agent searches the medical literature live and cites only what it actually found.</p>
-    <div class="cta"><a class="btn btn-solid mag" href="pipeline.html">See the pipeline</a><a class="btn btn-line mag" href="agent.html">Run the agent</a></div>
-  </div>
-</section>
-
 <section id="story" aria-label="How a case moves through NeuroSight">
   <div class="st-pin">
     <canvas id="story-cv" aria-hidden="true"></canvas>
     <div class="wrap st-in">
       <ol class="st-nav" aria-hidden="true"><li>Scan</li><li>Segment</li><li>Growth</li><li>Classify</li><li>cfDNA</li><li>Gate</li><li>Case file</li><li>Agent</li></ol>
       <div class="st-caps">
+      <div class="st-cap st-hero" data-stage="intro">
+    <span class="livepill"><i></i><b>LIVE</b> AI research agent</span>
+    <h1 class="split" aria-label="From an MRI scan to a checked answer.">From an MRI scan to a <span class="gold">checked</span> answer.</h1>
+    <p class="lede">Imaging models read the scans. An AI agent searches the medical literature live and cites only what it actually found.</p>
+    <div class="cta"><a class="btn btn-solid mag" href="pipeline.html">See the pipeline</a><a class="btn btn-line mag" href="agent.html">Run the agent</a></div>
+      </div>
       <div class="st-cap" data-stage="0">
         <span class="label">01 · The input</span> <span class="tag t-ex"><i></i>Example case · synthetic</span>
         <h2>Two MRI scans, 56 days apart.</h2>
@@ -214,7 +210,6 @@ $$('.links a[data-page]').forEach(a=>a.dataset.page===PAGE&&a.setAttribute('aria
 onScroll();
 })();
 </script>
-<script src="brain.js"></script>
 <script src="story.js"></script>
 </body>
 </html>
